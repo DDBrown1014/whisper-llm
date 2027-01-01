@@ -60,3 +60,9 @@
 
 - [99F 複核](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8290472489)後已補[投影誤差、注意力 KL 和混合前後端](mechanism.md)。96 層相對改善中位數未達 5%，不以其中 18 層重新決定是否放行。
 - [100A 設計](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8290669972)和[回覆](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8290691611)規定英文條件切換的先後、成本、兩個種子與原音及加噪檢查。[補定](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8290784820)保留 99E 的優先次序，兩者分開驗證。Codex 負責切換與資料一致性，Claude 負責摘要算術、分組解釋及反例。
+
+## 100 系列與 101A
+
+- [99E 回報](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8291304971)已由 [Claude 複算](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8291334371)，已納入 `14feea3`。在 [100B](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8291424510)，Codex 依建議重播舊 99D 誤判，室內只少 31 次錯詞。[對照組與停止決定](screen100.md)包含 100A、100B 以及板端時間。
+- [100C](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8291518743)以多模型精度為題，只補五個條件，與單路訓練分開。
+- [101A](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8291695882)由 Codex 進行同卡配對的雙語權重擾動試驗。兩個種子的取捨、配對條件和一次性門檻已先固定。Claude 只用公開說明與測試檢查實驗方法，無須接觸帳號、主機或音檔。

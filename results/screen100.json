@@ -1,0 +1,1011 @@
+{
+  "student": {
+    "trial": "99E",
+    "source": "English Common Voice train",
+    "models": [
+      "othercv143",
+      "kdsinglea99",
+      "kdduala99",
+      "kdsingleb99",
+      "kddualb99"
+    ],
+    "conditions": [
+      "clean",
+      "difficult"
+    ],
+    "seed": 970120,
+    "draws": 8000,
+    "accounts": 2048,
+    "near_removed": 24,
+    "training_union": 194734,
+    "full": {
+      "accounts": 2048,
+      "counts": {
+        "clean": {
+          "othercv143": {
+            "words": 20497,
+            "errors": 3445,
+            "wer_pct": 16.807337659169633,
+            "exact": 691,
+            "lid_errors": 13,
+            "capped": 0
+          },
+          "kdsinglea99": {
+            "words": 20497,
+            "errors": 3493,
+            "wer_pct": 17.04151827096648,
+            "exact": 712,
+            "lid_errors": 13,
+            "capped": 0
+          },
+          "kdduala99": {
+            "words": 20497,
+            "errors": 3464,
+            "wer_pct": 16.90003415133922,
+            "exact": 696,
+            "lid_errors": 13,
+            "capped": 0
+          },
+          "kdsingleb99": {
+            "words": 20497,
+            "errors": 3430,
+            "wer_pct": 16.73415621798312,
+            "exact": 706,
+            "lid_errors": 14,
+            "capped": 0
+          },
+          "kddualb99": {
+            "words": 20497,
+            "errors": 3487,
+            "wer_pct": 17.012245694491877,
+            "exact": 700,
+            "lid_errors": 13,
+            "capped": 0
+          }
+        },
+        "difficult": {
+          "othercv143": {
+            "words": 20497,
+            "errors": 7700,
+            "wer_pct": 37.566473142411084,
+            "exact": 275,
+            "lid_errors": 61,
+            "capped": 1
+          },
+          "kdsinglea99": {
+            "words": 20497,
+            "errors": 7642,
+            "wer_pct": 37.28350490315656,
+            "exact": 276,
+            "lid_errors": 55,
+            "capped": 0
+          },
+          "kdduala99": {
+            "words": 20497,
+            "errors": 7641,
+            "wer_pct": 37.27862614041079,
+            "exact": 277,
+            "lid_errors": 60,
+            "capped": 0
+          },
+          "kdsingleb99": {
+            "words": 20497,
+            "errors": 7679,
+            "wer_pct": 37.46401912474996,
+            "exact": 264,
+            "lid_errors": 60,
+            "capped": 0
+          },
+          "kddualb99": {
+            "words": 20497,
+            "errors": 7739,
+            "wer_pct": 37.75674488949603,
+            "exact": 276,
+            "lid_errors": 67,
+            "capped": 0
+          }
+        }
+      },
+      "paired_pp": 0.10611308972044689,
+      "ci95_pp": [
+        -0.1605435422968823,
+        0.37288742671789993
+      ],
+      "seed_edit_deltas": [
+        -30,
+        117
+      ],
+      "condition_edit_deltas_vs_parent": [
+        61,
+        -20
+      ],
+      "checks": {
+        "paired_upper_negative": false,
+        "both_seeds_lower": false,
+        "conditions_vs_parent": false
+      },
+      "passed": false
+    },
+    "filtered": {
+      "accounts": 2024,
+      "counts": {
+        "clean": {
+          "othercv143": {
+            "words": 20289,
+            "errors": 3426,
+            "wer_pct": 16.885997338459262,
+            "exact": 682,
+            "lid_errors": 13,
+            "capped": 0
+          },
+          "kdsinglea99": {
+            "words": 20289,
+            "errors": 3473,
+            "wer_pct": 17.11764995810538,
+            "exact": 701,
+            "lid_errors": 13,
+            "capped": 0
+          },
+          "kdduala99": {
+            "words": 20289,
+            "errors": 3441,
+            "wer_pct": 16.959929025580365,
+            "exact": 688,
+            "lid_errors": 13,
+            "capped": 0
+          },
+          "kdsingleb99": {
+            "words": 20289,
+            "errors": 3408,
+            "wer_pct": 16.797279313913943,
+            "exact": 695,
+            "lid_errors": 14,
+            "capped": 0
+          },
+          "kddualb99": {
+            "words": 20289,
+            "errors": 3463,
+            "wer_pct": 17.068362166691312,
+            "exact": 691,
+            "lid_errors": 13,
+            "capped": 0
+          }
+        },
+        "difficult": {
+          "othercv143": {
+            "words": 20289,
+            "errors": 7644,
+            "wer_pct": 37.67558775691261,
+            "exact": 269,
+            "lid_errors": 61,
+            "capped": 1
+          },
+          "kdsinglea99": {
+            "words": 20289,
+            "errors": 7591,
+            "wer_pct": 37.41436246241806,
+            "exact": 272,
+            "lid_errors": 55,
+            "capped": 0
+          },
+          "kdduala99": {
+            "words": 20289,
+            "errors": 7594,
+            "wer_pct": 37.42914879984228,
+            "exact": 270,
+            "lid_errors": 60,
+            "capped": 0
+          },
+          "kdsingleb99": {
+            "words": 20289,
+            "errors": 7624,
+            "wer_pct": 37.57701217408448,
+            "exact": 260,
+            "lid_errors": 60,
+            "capped": 0
+          },
+          "kddualb99": {
+            "words": 20289,
+            "errors": 7689,
+            "wer_pct": 37.897382818275915,
+            "exact": 271,
+            "lid_errors": 67,
+            "capped": 0
+          }
+        }
+      },
+      "paired_pp": 0.11212972546700183,
+      "ci95_pp": [
+        -0.1506912898227183,
+        0.3799337095786482
+      ],
+      "seed_edit_deltas": [
+        -29,
+        120
+      ],
+      "condition_edit_deltas_vs_parent": [
+        52,
+        -5
+      ],
+      "checks": {
+        "paired_upper_negative": false,
+        "both_seeds_lower": false,
+        "conditions_vs_parent": false
+      },
+      "passed": false
+    },
+    "passed": false
+  },
+  "decoder": {
+    "trial": "100A",
+    "source": "English Common Voice train",
+    "models": [
+      "othercv143",
+      "affa100",
+      "affb100"
+    ],
+    "conditions": [
+      "clean",
+      "difficult"
+    ],
+    "seed": 970120,
+    "draws": 8000,
+    "accounts": 896,
+    "near_removed": 9,
+    "training_union": 194734,
+    "full": {
+      "accounts": 896,
+      "counts": {
+        "clean": {
+          "othercv143": {
+            "words": 9160,
+            "errors": 1380,
+            "wer_pct": 15.065502183406114,
+            "exact": 346,
+            "lid_errors": 3,
+            "capped": 0
+          },
+          "affa100": {
+            "words": 9160,
+            "errors": 1405,
+            "wer_pct": 15.338427947598253,
+            "exact": 344,
+            "lid_errors": 3,
+            "capped": 0
+          },
+          "affb100": {
+            "words": 9160,
+            "errors": 1386,
+            "wer_pct": 15.131004366812228,
+            "exact": 337,
+            "lid_errors": 3,
+            "capped": 0
+          }
+        },
+        "difficult": {
+          "othercv143": {
+            "words": 9160,
+            "errors": 3095,
+            "wer_pct": 33.7882096069869,
+            "exact": 134,
+            "lid_errors": 13,
+            "capped": 0
+          },
+          "affa100": {
+            "words": 9160,
+            "errors": 3095,
+            "wer_pct": 33.7882096069869,
+            "exact": 145,
+            "lid_errors": 13,
+            "capped": 0
+          },
+          "affb100": {
+            "words": 9160,
+            "errors": 3136,
+            "wer_pct": 34.23580786026201,
+            "exact": 135,
+            "lid_errors": 13,
+            "capped": 0
+          }
+        }
+      },
+      "paired_pp": 0.1965065502183406,
+      "ci95_pp": [
+        -0.18618110669391308,
+        0.5951828474936072
+      ],
+      "seed_edit_deltas": [25, 47],
+      "condition_edit_deltas_vs_parent": [31, 41],
+      "checks": {
+        "paired_upper_negative": false,
+        "both_seeds_lower": false,
+        "conditions_vs_parent": false,
+        "lid_identical": true,
+        "caps_no_increase": true
+      },
+      "passed": false
+    },
+    "filtered": {
+      "accounts": 887,
+      "counts": {
+        "clean": {
+          "othercv143": {
+            "words": 9084,
+            "errors": 1376,
+            "wer_pct": 15.147512109202994,
+            "exact": 340,
+            "lid_errors": 3,
+            "capped": 0
+          },
+          "affa100": {
+            "words": 9084,
+            "errors": 1401,
+            "wer_pct": 15.422721268163805,
+            "exact": 338,
+            "lid_errors": 3,
+            "capped": 0
+          },
+          "affb100": {
+            "words": 9084,
+            "errors": 1381,
+            "wer_pct": 15.202553940995156,
+            "exact": 332,
+            "lid_errors": 3,
+            "capped": 0
+          }
+        },
+        "difficult": {
+          "othercv143": {
+            "words": 9084,
+            "errors": 3082,
+            "wer_pct": 33.92778511668868,
+            "exact": 132,
+            "lid_errors": 13,
+            "capped": 0
+          },
+          "affa100": {
+            "words": 9084,
+            "errors": 3082,
+            "wer_pct": 33.92778511668868,
+            "exact": 143,
+            "lid_errors": 13,
+            "capped": 0
+          },
+          "affb100": {
+            "words": 9084,
+            "errors": 3125,
+            "wer_pct": 34.40114487010128,
+            "exact": 133,
+            "lid_errors": 13,
+            "capped": 0
+          }
+        }
+      },
+      "paired_pp": 0.20090268604139147,
+      "ci95_pp": [
+        -0.18803909169957309,
+        0.6023568693869744
+      ],
+      "seed_edit_deltas": [25, 48],
+      "condition_edit_deltas_vs_parent": [30, 43],
+      "checks": {
+        "paired_upper_negative": false,
+        "both_seeds_lower": false,
+        "conditions_vs_parent": false,
+        "lid_identical": true,
+        "caps_no_increase": true
+      },
+      "passed": false
+    },
+    "passed": false,
+    "previous_lid_accounts": 101,
+    "previous_cv_draws": {
+      "seen": {
+        "accounts": 602,
+        "counts": {
+          "clean": {
+            "othercv143": {
+              "words": 6133,
+              "errors": 948,
+              "wer_pct": 15.457361813142018,
+              "exact": 237,
+              "lid_errors": 2,
+              "capped": 0
+            },
+            "affa100": {
+              "words": 6133,
+              "errors": 968,
+              "wer_pct": 15.783466492744171,
+              "exact": 235,
+              "lid_errors": 2,
+              "capped": 0
+            },
+            "affb100": {
+              "words": 6133,
+              "errors": 948,
+              "wer_pct": 15.457361813142018,
+              "exact": 230,
+              "lid_errors": 2,
+              "capped": 0
+            }
+          },
+          "difficult": {
+            "othercv143": {
+              "words": 6133,
+              "errors": 2080,
+              "wer_pct": 33.91488667862384,
+              "exact": 92,
+              "lid_errors": 8,
+              "capped": 0
+            },
+            "affa100": {
+              "words": 6133,
+              "errors": 2087,
+              "wer_pct": 34.02902331648459,
+              "exact": 99,
+              "lid_errors": 8,
+              "capped": 0
+            },
+            "affb100": {
+              "words": 6133,
+              "errors": 2112,
+              "wer_pct": 34.436654165987285,
+              "exact": 90,
+              "lid_errors": 8,
+              "capped": 0
+            }
+          }
+        }
+      },
+      "unseen_in_143_cv": {
+        "accounts": 294,
+        "counts": {
+          "clean": {
+            "othercv143": {
+              "words": 3027,
+              "errors": 432,
+              "wer_pct": 14.271555996035678,
+              "exact": 109,
+              "lid_errors": 1,
+              "capped": 0
+            },
+            "affa100": {
+              "words": 3027,
+              "errors": 437,
+              "wer_pct": 14.436736042286093,
+              "exact": 109,
+              "lid_errors": 1,
+              "capped": 0
+            },
+            "affb100": {
+              "words": 3027,
+              "errors": 438,
+              "wer_pct": 14.469772051536175,
+              "exact": 107,
+              "lid_errors": 1,
+              "capped": 0
+            }
+          },
+          "difficult": {
+            "othercv143": {
+              "words": 3027,
+              "errors": 1015,
+              "wer_pct": 33.53154938883383,
+              "exact": 42,
+              "lid_errors": 5,
+              "capped": 0
+            },
+            "affa100": {
+              "words": 3027,
+              "errors": 1008,
+              "wer_pct": 33.30029732408325,
+              "exact": 46,
+              "lid_errors": 5,
+              "capped": 0
+            },
+            "affb100": {
+              "words": 3027,
+              "errors": 1024,
+              "wer_pct": 33.828873472084574,
+              "exact": 45,
+              "lid_errors": 5,
+              "capped": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "forced": {
+    "clean": {
+      "accounts": 2048,
+      "affected_words": 8,
+      "errors": 3102,
+      "errors_before": 8,
+      "errors_forced": 1,
+      "forced_cap": 0,
+      "improved_same_worse": [
+        1,
+        0,
+        0
+      ],
+      "net_pp": -0.033336508238879896,
+      "words": 20998,
+      "wrong": 1
+    },
+    "difficult": {
+      "accounts": 2048,
+      "affected_words": 246,
+      "errors": 6948,
+      "errors_before": 222,
+      "errors_forced": 191,
+      "forced_cap": 0,
+      "improved_same_worse": [
+        18,
+        9,
+        10
+      ],
+      "net_pp": -0.14763310791503953,
+      "words": 20998,
+      "wrong": 37
+    }
+  },
+  "memory": [
+    {
+      "variant": "affa100",
+      "ws_before": 305688576,
+      "ws_bound": 305713152,
+      "ws_warm": 307240960,
+      "private_before": 326467584,
+      "private_bound": 326483968,
+      "private_warm": 328097792,
+      "tracked": 581156
+    },
+    {
+      "variant": "affb100",
+      "ws_before": 304783360,
+      "ws_bound": 304795648,
+      "ws_warm": 307339264,
+      "private_before": 325804032,
+      "private_bound": 325804032,
+      "private_warm": 328372224,
+      "tracked": 581156
+    }
+  ],
+  "activation": {
+    "samples": 512,
+    "columns": [
+      "projection",
+      "control",
+      "affa100",
+      "affb100",
+      "values"
+    ],
+    "order": [
+      "below",
+      "above"
+    ],
+    "rows": [
+      [
+        "model.decoder.layers.0.encoder_attn.k_proj",
+        [167062, 38706],
+        [167062, 38706],
+        [167062, 38706],
+        78171136
+      ],
+      [
+        "model.decoder.layers.0.encoder_attn.out_proj",
+        [30450, 19491],
+        [29552, 18970],
+        [29787, 18998],
+        4550656
+      ],
+      [
+        "model.decoder.layers.0.encoder_attn.q_proj",
+        [14324, 5543],
+        [14974, 4872],
+        [14254, 4815],
+        4550656
+      ],
+      [
+        "model.decoder.layers.0.encoder_attn.v_proj",
+        [857701, 339335],
+        [857701, 339335],
+        [857701, 339335],
+        78171136
+      ],
+      [
+        "model.decoder.layers.0.fc1",
+        [23650, 9831],
+        [23703, 9003],
+        [23331, 8623],
+        4550656
+      ],
+      [
+        "model.decoder.layers.0.fc2",
+        [191876, 113587],
+        [168632, 104506],
+        [173920, 101595],
+        18202624
+      ],
+      [
+        "model.decoder.layers.0.self_attn.k_proj",
+        [32592, 10907],
+        [32848, 11056],
+        [32863, 11041],
+        4550656
+      ],
+      [
+        "model.decoder.layers.0.self_attn.out_proj",
+        [14058, 9476],
+        [14282, 9709],
+        [14332, 9738],
+        4550656
+      ],
+      [
+        "model.decoder.layers.0.self_attn.q_proj",
+        [24808, 7665],
+        [25218, 7841],
+        [25214, 7862],
+        4550656
+      ],
+      [
+        "model.decoder.layers.0.self_attn.v_proj",
+        [33073, 11089],
+        [33300, 11229],
+        [33395, 11256],
+        4550656
+      ],
+      [
+        "model.decoder.layers.1.encoder_attn.k_proj",
+        [227042, 58644],
+        [227042, 58644],
+        [227042, 58644],
+        78171136
+      ],
+      [
+        "model.decoder.layers.1.encoder_attn.out_proj",
+        [21912, 18673],
+        [22323, 19275],
+        [22472, 19191],
+        4550656
+      ],
+      [
+        "model.decoder.layers.1.encoder_attn.q_proj",
+        [24218, 11507],
+        [26056, 10695],
+        [26156, 11094],
+        4550656
+      ],
+      [
+        "model.decoder.layers.1.encoder_attn.v_proj",
+        [1023579, 426647],
+        [1023579, 426647],
+        [1023579, 426647],
+        78171136
+      ],
+      [
+        "model.decoder.layers.1.fc1",
+        [46819, 17832],
+        [44017, 16135],
+        [46637, 18088],
+        4550656
+      ],
+      [
+        "model.decoder.layers.1.fc2",
+        [375083, 325409],
+        [311092, 258166],
+        [332741, 282666],
+        18202624
+      ],
+      [
+        "model.decoder.layers.1.self_attn.k_proj",
+        [25289, 11124],
+        [25252, 10726],
+        [25765, 11488],
+        4550656
+      ],
+      [
+        "model.decoder.layers.1.self_attn.out_proj",
+        [161337, 98748],
+        [140067, 84000],
+        [154623, 92275],
+        4550656
+      ],
+      [
+        "model.decoder.layers.1.self_attn.q_proj",
+        [1354, 213],
+        [1222, 218],
+        [1351, 219],
+        4550656
+      ],
+      [
+        "model.decoder.layers.1.self_attn.v_proj",
+        [110, 6],
+        [111, 11],
+        [135, 9],
+        4550656
+      ],
+      [
+        "model.decoder.layers.2.encoder_attn.k_proj",
+        [193612, 47261],
+        [193612, 47261],
+        [193612, 47261],
+        78171136
+      ],
+      [
+        "model.decoder.layers.2.encoder_attn.out_proj",
+        [23464, 16431],
+        [23702, 16681],
+        [23721, 16658],
+        4550656
+      ],
+      [
+        "model.decoder.layers.2.encoder_attn.q_proj",
+        [21449, 9570],
+        [20399, 8204],
+        [21938, 9023],
+        4550656
+      ],
+      [
+        "model.decoder.layers.2.encoder_attn.v_proj",
+        [403993, 126148],
+        [403993, 126148],
+        [403993, 126148],
+        78171136
+      ],
+      [
+        "model.decoder.layers.2.fc1",
+        [20681, 6484],
+        [15898, 4155],
+        [18362, 5646],
+        4550656
+      ],
+      [
+        "model.decoder.layers.2.fc2",
+        [709837, 630848],
+        [658083, 580969],
+        [690988, 615271],
+        18202624
+      ],
+      [
+        "model.decoder.layers.2.self_attn.k_proj",
+        [42107, 31399],
+        [29723, 20767],
+        [36034, 24914],
+        4550656
+      ],
+      [
+        "model.decoder.layers.2.self_attn.out_proj",
+        [46494, 30613],
+        [37020, 20202],
+        [43335, 26461],
+        4550656
+      ],
+      [
+        "model.decoder.layers.2.self_attn.q_proj",
+        [81061, 66142],
+        [62747, 46214],
+        [72878, 54760],
+        4550656
+      ],
+      [
+        "model.decoder.layers.2.self_attn.v_proj",
+        [80022, 65292],
+        [61853, 45516],
+        [71820, 53959],
+        4550656
+      ],
+      [
+        "model.decoder.layers.3.encoder_attn.k_proj",
+        [247763, 65813],
+        [247763, 65813],
+        [247763, 65813],
+        78171136
+      ],
+      [
+        "model.decoder.layers.3.encoder_attn.out_proj",
+        [19962, 16936],
+        [20384, 17301],
+        [20443, 17205],
+        4550656
+      ],
+      [
+        "model.decoder.layers.3.encoder_attn.q_proj",
+        [19270, 8099],
+        [20077, 8081],
+        [19952, 8086],
+        4550656
+      ],
+      [
+        "model.decoder.layers.3.encoder_attn.v_proj",
+        [207261, 51714],
+        [207261, 51714],
+        [207261, 51714],
+        78171136
+      ],
+      [
+        "model.decoder.layers.3.fc1",
+        [24117, 11188],
+        [24666, 11335],
+        [24911, 11535],
+        4550656
+      ],
+      [
+        "model.decoder.layers.3.fc2",
+        [379388, 230613],
+        [381184, 227957],
+        [381043, 228278],
+        18202624
+      ],
+      [
+        "model.decoder.layers.3.self_attn.k_proj",
+        [11508, 4839],
+        [11868, 4831],
+        [12281, 5007],
+        4550656
+      ],
+      [
+        "model.decoder.layers.3.self_attn.out_proj",
+        [15991, 9986],
+        [16728, 10670],
+        [16916, 10574],
+        4550656
+      ],
+      [
+        "model.decoder.layers.3.self_attn.q_proj",
+        [8440, 3335],
+        [8771, 3361],
+        [9063, 3509],
+        4550656
+      ],
+      [
+        "model.decoder.layers.3.self_attn.v_proj",
+        [13390, 5773],
+        [13759, 5749],
+        [14262, 5970],
+        4550656
+      ],
+      [
+        "model.decoder.layers.4.encoder_attn.k_proj",
+        [316974, 91370],
+        [316974, 91370],
+        [316974, 91370],
+        78171136
+      ],
+      [
+        "model.decoder.layers.4.encoder_attn.out_proj",
+        [17053, 12084],
+        [17689, 12700],
+        [17621, 12599],
+        4550656
+      ],
+      [
+        "model.decoder.layers.4.encoder_attn.q_proj",
+        [22692, 9202],
+        [23075, 9105],
+        [23317, 9270],
+        4550656
+      ],
+      [
+        "model.decoder.layers.4.encoder_attn.v_proj",
+        [153162, 34397],
+        [153162, 34397],
+        [153162, 34397],
+        78171136
+      ],
+      [
+        "model.decoder.layers.4.fc1",
+        [23749, 11066],
+        [24527, 11350],
+        [24605, 11493],
+        4550656
+      ],
+      [
+        "model.decoder.layers.4.fc2",
+        [117307, 42984],
+        [122861, 45468],
+        [122400, 45279],
+        18202624
+      ],
+      [
+        "model.decoder.layers.4.self_attn.k_proj",
+        [15334, 5870],
+        [15731, 5907],
+        [15804, 6004],
+        4550656
+      ],
+      [
+        "model.decoder.layers.4.self_attn.out_proj",
+        [12965, 7209],
+        [12822, 7080],
+        [12854, 7255],
+        4550656
+      ],
+      [
+        "model.decoder.layers.4.self_attn.q_proj",
+        [11057, 3845],
+        [11404, 3860],
+        [11478, 4009],
+        4550656
+      ],
+      [
+        "model.decoder.layers.4.self_attn.v_proj",
+        [23333, 10051],
+        [24039, 10127],
+        [24164, 10210],
+        4550656
+      ],
+      [
+        "model.decoder.layers.5.encoder_attn.k_proj",
+        [248742, 66177],
+        [248742, 66177],
+        [248742, 66177],
+        78171136
+      ],
+      [
+        "model.decoder.layers.5.encoder_attn.out_proj",
+        [15379, 14015],
+        [15984, 14566],
+        [15871, 14477],
+        4550656
+      ],
+      [
+        "model.decoder.layers.5.encoder_attn.q_proj",
+        [27784, 13026],
+        [27615, 12864],
+        [27687, 12849],
+        4550656
+      ],
+      [
+        "model.decoder.layers.5.encoder_attn.v_proj",
+        [111558, 22441],
+        [111558, 22441],
+        [111558, 22441],
+        78171136
+      ],
+      [
+        "model.decoder.layers.5.fc1",
+        [20332, 9047],
+        [21624, 9818],
+        [21648, 9827],
+        4550656
+      ],
+      [
+        "model.decoder.layers.5.fc2",
+        [493711, 343035],
+        [515409, 364328],
+        [514717, 363032],
+        18202624
+      ],
+      [
+        "model.decoder.layers.5.self_attn.k_proj",
+        [22877, 10294],
+        [24183, 10726],
+        [24143, 10848],
+        4550656
+      ],
+      [
+        "model.decoder.layers.5.self_attn.out_proj",
+        [13623, 10960],
+        [14249, 11415],
+        [14034, 11296],
+        4550656
+      ],
+      [
+        "model.decoder.layers.5.self_attn.q_proj",
+        [16746, 6930],
+        [17747, 7222],
+        [17642, 7325],
+        4550656
+      ],
+      [
+        "model.decoder.layers.5.self_attn.v_proj",
+        [51254, 27594],
+        [53455, 28663],
+        [53415, 28579],
+        4550656
+      ]
+    ]
+  }
+}

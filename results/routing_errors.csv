@@ -1,0 +1,7 @@
+condition,tw_wrong,fleurs_wrong,cv_wrong,tw_delta,fleurs_delta,cv_delta
+clean,0,0,1,0,0,0
+near,0,0,1,0,0,0
+office,0,0,1,0,0,0
+difficult,0,0,2,0,0,-2
+fan,0,0,3,0,0,-6
+crowd,0,0,2,0,0,0

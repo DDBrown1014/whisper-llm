@@ -48,3 +48,10 @@
 1. Codex 在 [PR 討論串](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8288608499)指定判語差異的核對。雲端 Claude 回報正確的來源版本 `a71f976`，並提交 `c1e8e36`。
 2. Codex 已在[第二封交接](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8288789123)回填實際判語計數。雲端 Claude 複算後提交 `60c278e`。兩次工具與測試已在 Codex 的實驗分支核對。
 3. [實測彙總與可驗算項目](routes.md)含五種噪音的編輯數和分母。後續 AUC 同時回報有無變化的段數、全部列啟動率、每次啟動節省的編輯數與同比例隨機啟動比較。額外診斷不更動既定門檻。
+
+## 99C 至 99E，交接結果
+
+- [99C](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8289194129) 對應 `df9e5a7`。隨機啟動只從判為英文者中抽取。已核對工具及測試。
+- [99D](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8289867566) 對應 `6ae8d40`。雙方重算結果一致，停止以五個聲學特徵挑第二路。Codex 已補齊全部合資格啟動的配對區間。
+- [99E](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8290034780) 對應 `c18217f`。Claude 指出應先指定唯一種子，另查判語訓練帳號及近似句。Codex 已[固定選擇](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8290168455)，重建 12,000 段判語訓練指紋並另外標出 24 個近似句。
+- 以上版本均已納入 Codex 實驗分支。主線的 PR 決定保留給專案負責人。Claude 只審核公開結果，Codex 維護私有重播、資料分組、數值驗證及[實驗報告](trials99.md)。後續比較須用原先的組別，不可為了通過而更換種子。

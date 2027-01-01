@@ -73,6 +73,54 @@ class TestSecondPass(unittest.TestCase):
                 self.assertLessEqual(moved[0], 0)
                 self.assertGreater(moved[1], 0)
 
+    def test_codex_backfill_matches_the_estimate(self):
+        # Net edit change on misrouted Common Voice clips, from the PR 1 report.
+        moved = {"clean": 0, "near": 0, "office": 0, "difficult": -2, "fan": -6, "crowd": 0}
+        actual = {"clean": -.2997, "near": -.4092, "office": -.03555, "difficult": -1.3074, "fan": -.2068, "crowd": -.4665}
+        split = sp.by_language(load_csv("development"))
+        got = {c: split[c]["delta_english_only"] + sp.routing_correction([("cv", 0, d)]) for c, d in moved.items()}
+        for c in actual:
+            self.assertAlmostEqual(got[c], actual[c], delta=6e-5)
+        always = np.mean([r["delta_always"] for r in split.values()])
+        self.assertAlmostEqual(np.mean(list(got.values())), -.45418, places=5)
+        self.assertAlmostEqual(100 * np.mean(list(got.values())) / always, 59.85, places=2)
+
+    def test_auc_can_pass_while_the_gate_does_harm(self):
+        # (edit change, score): three small wins, one large loss, four unchanged.
+        block = [(-1, .9), (-1, .8), (-1, .7), (6, .75)] + [(0, .1)] * 4
+        rows = [(i, 10, 10, 10 + d, s) for i in range(100) for d, s in block]
+        same = {g: [(10, 10, 10, 0.0)] for g in GROUPS}
+        same["cvdev"] = [r[1:] for r in rows]
+        self.assertAlmostEqual(sp.auc(same), 2 / 3)
+        out = sp.all_rows(rows, .5, draws=500)
+        self.assertEqual(out["coverage"], .5)
+        self.assertAlmostEqual(out["net_pp"], 100 * 3 / 80)
+        self.assertAlmostEqual(out["excess_pp"], 100 * 1.5 / 80)
+        self.assertLess(out["edits_saved_per_pass"]["gated"], 0)
+
+    def test_unchanged_rows_cost_passes_that_auc_hides(self):
+        changed = [(-1, .9), (-1, .9), (1, .1)]
+        result = {}
+        for s in (.1, .9):
+            block = changed + [(0, s)] * 7
+            result[s] = sp.all_rows([(i, 10, 10, 10 + d, x) for i, (d, x) in enumerate(block)], .5, draws=50)
+        # Same changed rows, hence AUC 1 and the same net gain, but 2 passes against 9.
+        self.assertEqual(result[.1]["net_pp"], result[.9]["net_pp"])
+        self.assertEqual([result[s]["coverage"] for s in (.1, .9)], [.2, .9])
+        self.assertAlmostEqual(result[.1]["edits_saved_per_pass"]["gated"], 1)
+        self.assertAlmostEqual(result[.9]["edits_saved_per_pass"]["gated"], 2 / 9)
+        self.assertLess(result[.1]["excess_pp"], result[.9]["excess_pp"])
+
+    def test_all_rows_resamples_accounts(self):
+        # One account holds every change, so the interval must reach zero.
+        rows = [(0, 10, 5, 4, 1.0)] * 20 + [(i, 10, 5, 5, 0.0) for i in range(1, 21)]
+        out = sp.all_rows(rows, .5)
+        self.assertEqual(out["accounts"], 21)
+        self.assertEqual(out["net_ci95_pp"][1], 0)
+        for bad in ([], [(0, 0, 1, 1, 0.5)], [(0, 5, 1, 1, float("nan"))]):
+            with self.assertRaises(ValueError):
+                sp.all_rows(bad, .5)
+
     def test_always_and_never(self):
         data = sample(3, lambda a, b, rng: 0)
         plain = compare({g: [r[:3] for r in rows] for g, rows in data.items()})

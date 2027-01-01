@@ -1,0 +1,135 @@
+"""When is a second encoding worth it? Two offline checks, no audio or text.
+
+Without a path: split the published dual-start gain by language and estimate cost.
+With a private CSV: score one gate that was frozen before this data was opened.
+Columns: group,position,units,baseline,candidate,score. Run the second pass if
+score >= threshold. There is deliberately no threshold search here.
+"""
+import argparse
+import csv
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.check_results import load_csv, rates
+from tools.paired_counts import FIELDS, GROUPS, UNITS
+
+CONDITIONS = ("clean", "near", "office", "difficult", "fan", "crowd")
+# KV260, model 143, accelerated build, one run each: (encoder + cross cache, decoder).
+SECONDS = {"en": (0.572, 0.501), "tw": (0.653, 0.934)}
+METRIC = {"twdev": 0, "twreserve": 0, "endev": 1, "reserve_en": 1, "cvdev": 2}
+WEIGHT = np.array([0.5, 0.25, 0.25])
+
+
+def by_language(rows, model="time98_shift", reference="othercv143"):
+    """Exact weighted scores if only English, or everything, takes the second path."""
+    index = {(r["model"], r["condition"]): r for r in rows}
+    out = {}
+    for c in CONDITIONS:
+        base, dual = rates(index[reference, c]), rates(index[model, c])
+        part = [w * (b - a) for w, a, b in zip(WEIGHT, base, dual)]
+        part = [float(x) for x in part]
+        out[c] = {"baseline": base[3], "always": dual[3], "english_only": base[3] + part[1] + part[2],
+                  "delta_always": sum(part), "delta_english_only": part[1] + part[2],
+                  "delta_tw": part[0], "delta_fleurs": part[1], "delta_cv": part[2]}
+    return out
+
+
+def cost(lang, share=1.0):
+    """Mean seconds if `share` of inputs take a second path. Serial, estimated."""
+    e, d = SECONDS[lang]
+    return {"single": e + d, "gate_before_decode": e + d + share * (e + d),
+            "gate_after_decode": e + d + share * (e + 2 * d), "front_only": e + d + share * e}
+
+
+def read_scored(path):
+    with Path(path).open(encoding="utf-8-sig", newline="") as source:
+        table = csv.DictReader(source)
+        if tuple(table.fieldnames or ()) != (*FIELDS, "score"):
+            raise ValueError("expected " + ",".join((*FIELDS, "score")))
+        out = {g: [] for g in GROUPS}
+        for row in table:
+            g = row["group"]
+            if g not in GROUPS or None in row or not all(
+                str(row[k]).isascii() and str(row[k]).isdecimal() for k in FIELDS[1:]
+            ):
+                raise ValueError(f"bad row {table.line_num}")
+            pos, n, ref, new = [int(row[k]) for k in FIELDS[1:]]
+            score = float(row["score"] or "nan")
+            if pos != len(out[g]) or n == 0 or not math.isfinite(score):
+                raise ValueError(f"bad position, units or score at row {table.line_num}")
+            out[g].append((n, ref, new, score))
+    return out
+
+
+def auc(groups):
+    """Chance that an improved segment outscores a worsened one, within each metric."""
+    good = pairs = 0.0
+    for m in range(3):
+        rows = np.array([r for g, k in METRIC.items() if k == m for r in groups[g]], float).reshape(-1, 4)
+        d = rows[:, 2] - rows[:, 1]
+        win, loss = rows[d < 0, 3], rows[d > 0, 3]
+        gap = win[:, None] - loss[None]
+        good += (gap > 0).sum() + 0.5 * (gap == 0).sum()
+        pairs += gap.size
+    return good / pairs if pairs else None
+
+
+def evaluate(groups, threshold, *, strict=False, seed=970120, draws=8000):
+    if set(groups) != set(GROUPS) or draws < 1 or not math.isfinite(threshold):
+        raise ValueError("five known strata, positive draws and a finite threshold required")
+    if any(not groups[g] for g in GROUPS):
+        raise ValueError("empty stratum")
+    if strict:
+        units = tuple(sum(r[0] for g, k in METRIC.items() if k == m for r in groups[g]) for m in range(3))
+        if any(len(groups[g]) != n for g, n in GROUPS.items()) or units != UNITS:
+            raise ValueError("unexpected development shape")
+    rng = np.random.default_rng(seed)
+    # Per metric: segments, units, gated segments, edit change if always on, edit change if gated.
+    point, resampled = np.zeros((3, 5)), np.zeros((draws, 3, 5))
+    for g, m in METRIC.items():
+        a = np.asarray(groups[g], float)
+        on, d = a[:, 3] >= threshold, a[:, 2] - a[:, 1]
+        cells = np.column_stack((np.ones(len(a)), a[:, 0], on, d, d * on))
+        point[m] += cells.sum(0)
+        for first in range(0, draws, 256):
+            size = min(256, draws - first)
+            resampled[first:first + size, m] += cells[rng.integers(0, len(a), (size, len(a)))].sum(1)
+
+    def deltas(x):
+        always, gated = (100 * x[..., k] / x[..., 1] for k in (3, 4))
+        luck = always * x[..., 2] / x[..., 0]  # same coverage in each metric, chosen blindly
+        return np.stack([(v * WEIGHT).sum(-1) for v in (gated, always, gated - luck)], -1)
+
+    ci = np.percentile(deltas(resampled), [2.5, 97.5], axis=0).T
+    names = ("gated_minus_single", "always_minus_single", "gated_minus_random")
+    return {"threshold": threshold, "segments": int(point[:, 0].sum()),
+            "coverage": dict(zip(("tw", "fleurs", "cv"), (point[:, 2] / point[:, 0]).tolist())),
+            "delta_pp": dict(zip(names, deltas(point).tolist())), "ci95_pp": dict(zip(names, ci.tolist())),
+            "auc_win_over_loss": auc(groups), "seed": seed, "draws": draws}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("path", type=Path, nargs="?")
+    parser.add_argument("--threshold", type=float)
+    parser.add_argument("--strict-dev", action="store_true")
+    args = parser.parse_args()
+    if (args.path is None) != (args.threshold is None):
+        parser.error("a private CSV and its frozen --threshold go together")
+    if args.path:
+        result = evaluate(read_scored(args.path), args.threshold, strict=args.strict_dev)
+    else:
+        changed = {r["condition"]: [int(r[k]) for k in ("wins", "ties", "losses")]
+                   for r in load_csv("paired") if r["model"] == "time98_shift"}
+        result = {"dual_start": by_language(load_csv("development")), "wins_ties_losses": changed,
+                  "estimated_seconds": {k: cost(k) for k in SECONDS}}
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

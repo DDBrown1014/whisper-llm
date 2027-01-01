@@ -4,7 +4,9 @@
 
 ## 已指定的工作
 
-[首輪獨立審查](docs/claude-task.md)及 Codex 的[驗證與更正](docs/review.md)均已完成。原先提出的固定步距校正未通過事前條件，不啟動該訓練。請先用[公開測試工具](docs/reproduce.md)驗算。第二次編碼是否值得的公開數據分析與待測方案見[第二路門檻](docs/second-pass.md)，下一步是由 Codex 補跑 `route98_english` 的五種噪音條件。
+請先讀[本輪分工及實際回報](docs/collaboration.md)。Codex 已收到 `de190d5` 並接手本機重播。Claude 只需要複核公開的結果及設計，兩邊不能重複送出相同工作。
+
+[首輪獨立審查](docs/claude-task.md)及 Codex 的[驗證與更正](docs/review.md)均已完成。原先提出的固定步距校正未通過事前條件，不啟動該訓練。請先用[公開測試工具](docs/reproduce.md)驗算。第二次編碼是否值得的公開數據分析與待測方案見[第二路門檻](docs/second-pass.md)，本輪由 Codex 補跑 `route98_english` 的五種噪音條件。
 
 ## 後續備選項目
 

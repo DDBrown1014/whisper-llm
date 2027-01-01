@@ -15,6 +15,7 @@
 | 查語料、模型世代及 QAT 做法 | [資料與訓練](docs/training.md) |
 | 核對板上速度、問答、麥克風和 FPGA 狀態 | [軟硬體驗證](docs/hardware.md) |
 | 查找歷次報告及現行分工 | [154 份報告索引](docs/history.md) 和 [最新實驗紀錄](docs/worklog.md) |
+| 分配審查工作或跑公開測試 | [給 Claude 的指令](docs/claude-task.md) 和 [數值與統計工具](docs/reproduce.md) |
 
 ## 在自己的環境重算
 

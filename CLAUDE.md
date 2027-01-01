@@ -2,7 +2,11 @@
 
 這是 KV260 離線雙語問答專案。先讀 [協作約定](AGENTS.md)、[進度](docs/progress.md)、[最新實驗紀錄](docs/worklog.md)、[訓練定義](docs/training.md) 和 [連線說明](docs/access.md)。沒有取得實驗室環境時，可以直接審查本庫的數值、方法與開發集比較設計。
 
-## 建議第一個工作項目
+## 已指定的工作
+
+請先看[第一項分工與可直接使用的 prompt](docs/claude-task.md)，由 Claude 做獨立審查及單變因設計，Codex 保留執行與驗證。可搭配[公開測試工具](docs/reproduce.md)。
+
+## 後續備選項目
 
 請獨立分析「如何在 **維持 Base 96 個三值投影和固定 4 位元活化** 的前提下，降低英文 Common Voice 及臺灣華語的辨識損失」。第 143 號是共同對照。優先完成以下一項。
 

@@ -26,7 +26,11 @@ WEIGHT = np.array([0.5, 0.25, 0.25])
 
 
 def by_language(rows, model="time98_shift", reference="othercv143"):
-    """Exact weighted scores if only English, or everything, takes the second path."""
+    """Weighted scores if only English, or everything, takes the second path.
+
+    `english_only` groups by reference language, so it is exact only when every
+    segment is routed correctly. See routing_correction for the remainder.
+    """
     index = {(r["model"], r["condition"]): r for r in rows}
     out = {}
     for c in CONDITIONS:
@@ -36,6 +40,30 @@ def by_language(rows, model="time98_shift", reference="othercv143"):
         out[c] = {"baseline": base[3], "always": dual[3], "english_only": base[3] + part[1] + part[2],
                   "delta_always": sum(part), "delta_english_only": part[1] + part[2],
                   "delta_tw": part[0], "delta_fleurs": part[1], "delta_cv": part[2]}
+    return out
+
+
+def routing_correction(misrouted):
+    """Points to add to one condition's `english_only` to follow the real route.
+
+    Each item is (metric, baseline edits, dual edits) for one misrouted segment.
+    Chinese sent to English does take the second path; English sent to Chinese does not.
+    """
+    total = 0.0
+    for metric, base, dual in misrouted:
+        m = ("tw", "fleurs", "cv").index(metric)
+        total += (1 if m == 0 else -1) * (dual - base) * 100 * WEIGHT[m] / UNITS[m]
+    return float(total)
+
+
+def routing_margin(rows, reference="othercv143"):
+    """Smallest net edit change on misrouted segments that erases the English-only gain."""
+    wrong = {r["condition"]: int(r["wrong_lang"]) for r in rows if r["model"] == reference}
+    out = {}
+    for c, r in by_language(rows).items():
+        edits = {k: math.floor(max(0, -r["delta_english_only"]) * n / (100 * w)) + 1
+                 for k, w, n in zip(("tw", "fleurs", "cv"), WEIGHT, UNITS)}
+        out[c] = {"wrong_lang": wrong[c], "edits_to_erase_gain": edits}
     return out
 
 
@@ -126,7 +154,8 @@ def main():
     else:
         changed = {r["condition"]: [int(r[k]) for k in ("wins", "ties", "losses")]
                    for r in load_csv("paired") if r["model"] == "time98_shift"}
-        result = {"dual_start": by_language(load_csv("development")), "wins_ties_losses": changed,
+        rows = load_csv("development")
+        result = {"dual_start": by_language(rows), "routing_margin": routing_margin(rows), "wins_ties_losses": changed,
                   "estimated_seconds": {k: cost(k) for k in SECONDS}}
     print(json.dumps(result, indent=2))
 

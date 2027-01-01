@@ -13,6 +13,16 @@
 | 登入已授權主機、確認 GPU 是否可用 | [SSH 指南](docs/access.md) 和 [個人設定範本](examples/ssh_config.example) |
 | 看目前的成績、判斷哪些改善值得追 | [基準、量化損失和新實驗](docs/progress.md) |
 
+## 在自己的環境重算
+
+從 repo 根目錄使用 Python 3.10 以上即可重算。這個檢查只讀公開的整體計數，不連網、不需要 GPU、權重或語料。
+
+~~~sh
+python -B tools/check_results.py --json
+~~~
+
+[70 個歷史候選](results/base70.csv) ／ [新實驗與噪音條件](results/development.csv) ／ [配對差異](results/paired.csv) ／ [訓練設定與權重摘要](results/training.csv) ／ [同設定 GPU 訓練與開發差距](results/gpu_gap.csv) ／ [讀表方式](docs/evaluation.md)
+
 ## 哪些數字能直接比較
 
 | 評估條件 | 臺灣華語 CER | 英文 WER | 解讀 |

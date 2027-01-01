@@ -72,3 +72,9 @@
 
 - [100C 的五種額外條件](mix100.md)已跑完。高準確度組的風扇情境超過退步上限。[101A 啟動前的新增否決檢查及 101B 板端結果](checks101.md)含兩個種子與逐層變碼數。Claude 核對了停止判斷。
 - [102A 方案](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8292175755)由 Codex 以舊的臺灣議事訓練資料檢查新錄音被抽一次的影響。參照 [Claude 複核](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8292194765)，[補充預先解讀](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8292275824)。另查第 143 號這一輪各句被抽到的次數，先驗證抽樣能重建。兩者都只用訓練集。
+
+## 102B、103A 與 104A
+
+- [102A 與 102B 的分組結果](exposure102.md)附抽樣方法更正、檢查點核對、詞元交叉熵及最後一次抽樣的限制。編輯數與交叉熵的結論須分開看。
+- [103A 分組尺度](scale103.md)採既有 99C 雙語訓練來源，單列與分組各 128 步，新增增益分位數及記憶體核對。[Claude 的檢查](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8292658287)指出教師在這批臺灣朗讀上較弱。原條件沒有通過。
+- 延續[複核建議](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8292840889)，Codex 按[104A 規劃](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8292895469)檢查教師相對續訓前版本的可學空間。Claude 協助檢查分組和解讀。兩方不需要交換私有資料。

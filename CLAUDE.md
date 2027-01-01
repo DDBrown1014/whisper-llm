@@ -1,6 +1,6 @@
 # Claude 接手入口
 
-這是 KV260 離線雙語問答專案。先讀 [協作約定](AGENTS.md)、[進度](docs/progress.md) 和 [連線說明](docs/access.md)。沒有取得實驗室環境時，可以直接審查本庫的數值、方法與開發集比較設計。
+這是 KV260 離線雙語問答專案。先讀 [協作約定](AGENTS.md)、[進度](docs/progress.md)、[最新實驗紀錄](docs/worklog.md)、[訓練定義](docs/training.md) 和 [連線說明](docs/access.md)。沒有取得實驗室環境時，可以直接審查本庫的數值、方法與開發集比較設計。
 
 ## 建議第一個工作項目
 

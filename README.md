@@ -12,6 +12,9 @@
 | 從另一個工具接手 | [Claude 交接](CLAUDE.md) 和 [實驗協作約定](AGENTS.md) |
 | 登入已授權主機、確認 GPU 是否可用 | [SSH 指南](docs/access.md) 和 [個人設定範本](examples/ssh_config.example) |
 | 看目前的成績、判斷哪些改善值得追 | [基準、量化損失和新實驗](docs/progress.md) |
+| 查語料、模型世代及 QAT 做法 | [資料與訓練](docs/training.md) |
+| 核對板上速度、問答、麥克風和 FPGA 狀態 | [軟硬體驗證](docs/hardware.md) |
+| 查找歷次報告及現行分工 | [154 份報告索引](docs/history.md) 和 [最新實驗紀錄](docs/worklog.md) |
 
 ## 在自己的環境重算
 

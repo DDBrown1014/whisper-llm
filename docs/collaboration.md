@@ -66,3 +66,9 @@
 - [99E 回報](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8291304971)已由 [Claude 複算](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8291334371)，已納入 `14feea3`。在 [100B](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8291424510)，Codex 依建議重播舊 99D 誤判，室內只少 31 次錯詞。[對照組與停止決定](screen100.md)包含 100A、100B 以及板端時間。
 - [100C](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8291518743)以多模型精度為題，只補五個條件，與單路訓練分開。
 - [101A](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8291695882)由 Codex 進行同卡配對的雙語權重擾動試驗。兩個種子的取捨、配對條件和一次性門檻已先固定。Claude 只用公開說明與測試檢查實驗方法，無須接觸帳號、主機或音檔。
+
+
+## 100C 與 101B 結果，102A 交接
+
+- [100C 的五種額外條件](mix100.md)已跑完。高準確度組的風扇情境超過退步上限。[101A 啟動前的新增否決檢查及 101B 板端結果](checks101.md)含兩個種子與逐層變碼數。Claude 核對了停止判斷。
+- [102A 方案](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8292175755)由 Codex 以舊的臺灣議事訓練資料檢查新錄音被抽一次的影響。參照 [Claude 複核](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8292194765)，[補充預先解讀](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8292275824)。另查第 143 號這一輪各句被抽到的次數，先驗證抽樣能重建。兩者都只用訓練集。

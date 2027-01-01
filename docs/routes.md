@@ -37,3 +37,6 @@ python -B -m unittest discover -s tests
 ~~~
 
 [雲端 Claude 第一輪反例](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8288647914)促成判語核對。[第二輪複算](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8288825877)確認加權差與選擇，並提出成本要納入所有未改變的片段。閘門訓練及檢查沿用原先固定條件。
+
+
+後續的[兩個模型對照](mix100.md)保持雙起點，只換第二路權重。[同權重解碼合批](checks101.md)保持同一模型，另測 CPU 排程。

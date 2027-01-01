@@ -18,7 +18,7 @@ def sample(seed, score):
     out = {}
     for g, n in GROUPS.items():
         ref, new = rng.integers(0, 5, n), rng.integers(0, 5, n)
-        out[g] = [(8, int(a), int(b), float(score(a, b, rng))) for a, b in zip(ref, new)]
+        out[g] = [(8, int(a), int(b), float(score(a, b, rng)), 1) for a, b in zip(ref, new)]
     return out
 
 
@@ -88,12 +88,12 @@ class TestSecondPass(unittest.TestCase):
     def test_auc_can_pass_while_the_gate_does_harm(self):
         # (edit change, score): three small wins, one large loss, four unchanged.
         block = [(-1, .9), (-1, .8), (-1, .7), (6, .75)] + [(0, .1)] * 4
-        rows = [(i, 10, 10, 10 + d, s) for i in range(100) for d, s in block]
-        same = {g: [(10, 10, 10, 0.0)] for g in GROUPS}
+        rows = [(i, 10, 10, 10 + d, s, 1) for i in range(100) for d, s in block]
+        same = {g: [(10, 10, 10, 0.0, 1)] for g in GROUPS}
         same["cvdev"] = [r[1:] for r in rows]
         self.assertAlmostEqual(sp.auc(same), 2 / 3)
         out = sp.all_rows(rows, .5, draws=500)
-        self.assertEqual(out["coverage"], .5)
+        self.assertEqual(out["coverage_all"], .5)
         self.assertAlmostEqual(out["net_pp"], 100 * 3 / 80)
         self.assertAlmostEqual(out["excess_pp"], 100 * 1.5 / 80)
         self.assertLess(out["edits_saved_per_pass"]["gated"], 0)
@@ -103,21 +103,44 @@ class TestSecondPass(unittest.TestCase):
         result = {}
         for s in (.1, .9):
             block = changed + [(0, s)] * 7
-            result[s] = sp.all_rows([(i, 10, 10, 10 + d, x) for i, (d, x) in enumerate(block)], .5, draws=50)
+            result[s] = sp.all_rows([(i, 10, 10, 10 + d, x, 1) for i, (d, x) in enumerate(block)], .5, draws=50)
         # Same changed rows, hence AUC 1 and the same net gain, but 2 passes against 9.
         self.assertEqual(result[.1]["net_pp"], result[.9]["net_pp"])
-        self.assertEqual([result[s]["coverage"] for s in (.1, .9)], [.2, .9])
+        self.assertEqual([result[s]["coverage_all"] for s in (.1, .9)], [.2, .9])
         self.assertAlmostEqual(result[.1]["edits_saved_per_pass"]["gated"], 1)
         self.assertAlmostEqual(result[.9]["edits_saved_per_pass"]["gated"], 2 / 9)
         self.assertLess(result[.1]["excess_pp"], result[.9]["excess_pp"])
 
+    def test_blind_draws_use_eligible_rows_only(self):
+        # Two eligible rows improve equally, so choosing one of them shows no skill.
+        pair = [(0, 10, 5, 4, .9, 1), (1, 10, 5, 4, .1, 1)]
+        for extra in (0, -6, 6):
+            # Routed to Chinese: a high score or recorded change must not matter.
+            rows = pair + [(2, 10, 9, 9 + extra, .9, 0), (3, 10, 9, 9 + extra, .9, 0)]
+            out = sp.all_rows(rows, .5, draws=50)
+            self.assertEqual((out["excess_pp"], out["net_pp"]), (0, -2.5))
+            self.assertEqual((out["coverage_all"], out["coverage_eligible"]), (.25, .5))
+            # Drawing from all four rows would invent skill, or harm, from nothing.
+            naive = 100 * (-1 - (-2 + 2 * extra) / 4) / 40
+            self.assertNotEqual(naive, 0)
+            groups = {g: [(10, 5, 5, 0.0, 1)] for g in GROUPS}
+            groups["cvdev"] = [r[1:] for r in rows]
+            scored = sp.evaluate(groups, .5, draws=50)
+            self.assertEqual(scored["delta_pp"]["gated_minus_random"], 0)
+            self.assertEqual(scored["eligible"]["cv"], 2)
+
+    def test_no_eligible_rows(self):
+        out = sp.all_rows([(i, 10, 5, 4, .9, 0) for i in range(4)], .5, draws=50)
+        self.assertEqual((out["net_pp"], out["excess_pp"], out["eligible"]), (0, 0, 0))
+        self.assertIsNone(out["edits_saved_per_pass"]["always"])
+
     def test_all_rows_resamples_accounts(self):
         # One account holds every change, so the interval must reach zero.
-        rows = [(0, 10, 5, 4, 1.0)] * 20 + [(i, 10, 5, 5, 0.0) for i in range(1, 21)]
+        rows = [(0, 10, 5, 4, 1.0, 1)] * 20 + [(i, 10, 5, 5, 0.0, 1) for i in range(1, 21)]
         out = sp.all_rows(rows, .5)
         self.assertEqual(out["accounts"], 21)
         self.assertEqual(out["net_ci95_pp"][1], 0)
-        for bad in ([], [(0, 0, 1, 1, 0.5)], [(0, 5, 1, 1, float("nan"))]):
+        for bad in ([], [(0, 0, 1, 1, 0.5, 1)], [(0, 5, 1, 1, float("nan"), 1)], [(0, 5, 1, 1, 0.5)]):
             with self.assertRaises(ValueError):
                 sp.all_rows(bad, .5)
 
@@ -142,10 +165,11 @@ class TestSecondPass(unittest.TestCase):
         self.assertTrue(low < 0 < high)
 
     def test_rejects_bad_input(self):
-        head = "group,position,units,baseline,candidate,score\n"
+        head = "group,position,units,baseline,candidate,score,eligible\n"
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "counts.csv"
-            for body in ("twdev,0,5,1,0,nan\n", "twdev,0,5,1,0,\n", "twdev,1,5,1,0,1\n", "x,0,5,1,0,1\n"):
+            for body in ("twdev,0,5,1,0,nan,1\n", "twdev,0,5,1,0,,1\n", "twdev,1,5,1,0,1,1\n",
+                         "x,0,5,1,0,1,1\n", "twdev,0,5,1,0,1,\n", "twdev,0,5,1,0,1,2\n"):
                 path.write_text(head + body, encoding="utf8")
                 with self.assertRaises(ValueError):
                     sp.read_scored(path)

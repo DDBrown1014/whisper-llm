@@ -2,8 +2,9 @@
 
 Without a path: split the published dual-start gain by language and estimate cost.
 With a private CSV: score one gate that was frozen before this data was opened.
-Columns: group,position,units,baseline,candidate,score. Run the second pass if
-score >= threshold. There is deliberately no threshold search here.
+Columns: group,position,units,baseline,candidate,score,eligible. Run the second
+pass if eligible is 1 (routed to English) and score >= threshold. Blind comparators
+draw from eligible rows only. There is deliberately no threshold search here.
 """
 import argparse
 import csv
@@ -77,8 +78,9 @@ def cost(lang, share=1.0):
 def read_scored(path):
     with Path(path).open(encoding="utf-8-sig", newline="") as source:
         table = csv.DictReader(source)
-        if tuple(table.fieldnames or ()) != (*FIELDS, "score"):
-            raise ValueError("expected " + ",".join((*FIELDS, "score")))
+        expected = (*FIELDS, "score", "eligible")
+        if tuple(table.fieldnames or ()) != expected:
+            raise ValueError("expected " + ",".join(expected))
         out = {g: [] for g in GROUPS}
         for row in table:
             g = row["group"]
@@ -88,18 +90,18 @@ def read_scored(path):
                 raise ValueError(f"bad row {table.line_num}")
             pos, n, ref, new = [int(row[k]) for k in FIELDS[1:]]
             score = float(row["score"] or "nan")
-            if pos != len(out[g]) or n == 0 or not math.isfinite(score):
-                raise ValueError(f"bad position, units or score at row {table.line_num}")
-            out[g].append((n, ref, new, score))
+            if pos != len(out[g]) or n == 0 or not math.isfinite(score) or row["eligible"] not in ("0", "1"):
+                raise ValueError(f"bad position, units, score or eligible at row {table.line_num}")
+            out[g].append((n, ref, new, score, int(row["eligible"])))
     return out
 
 
 def auc(groups):
-    """Chance that an improved segment outscores a worsened one, within each metric."""
+    """Chance that an improved eligible segment outscores a worsened one, within each metric."""
     good = pairs = 0.0
     for m in range(3):
-        rows = np.array([r for g, k in METRIC.items() if k == m for r in groups[g]], float).reshape(-1, 4)
-        d = rows[:, 2] - rows[:, 1]
+        rows = np.array([r for g, k in METRIC.items() if k == m for r in groups[g]], float).reshape(-1, 5)
+        d = (rows[:, 2] - rows[:, 1]) * rows[:, 4]
         win, loss = rows[d < 0, 3], rows[d > 0, 3]
         gap = win[:, None] - loss[None]
         good += (gap > 0).sum() + 0.5 * (gap == 0).sum()
@@ -110,23 +112,25 @@ def auc(groups):
 def all_rows(rows, threshold, *, seed=970120, draws=8000):
     """Gate value on one metric, counting unchanged segments and the size of each change.
 
-    Rows are (account, units, baseline edits, second-pass edits, score). AUC sees only
-    the sign of changed rows; these figures also see wasted passes and large losses.
-    `excess_pp` compares with running the same number of passes blindly.
+    Rows are (account, units, baseline edits, second-pass edits, score, eligible).
+    AUC sees only the sign of changed rows; these figures also see wasted passes and
+    large losses. `excess_pp` compares with the same number of passes drawn blindly
+    from eligible rows. A row routed to Chinese can never be drawn, so it adds
+    reference words but no edit change, whatever its recorded second-pass edits are.
     """
     if not rows or draws < 1 or not math.isfinite(threshold):
         raise ValueError("rows, positive draws and a finite threshold required")
     accounts = {}
-    for account, units, base, new, score in rows:
-        if units < 1 or min(base, new) < 0 or not math.isfinite(score):
-            raise ValueError("invalid units, edits or score")
-        d, on = new - base, score >= threshold
-        # Segments, units, extra passes, edit change if always on, edit change if gated.
-        accounts.setdefault(account, np.zeros(5))[:] += (1, units, on, d, d * on)
+    for account, units, base, new, score, eligible in rows:
+        if units < 1 or min(base, new) < 0 or not math.isfinite(score) or eligible not in (0, 1):
+            raise ValueError("invalid units, edits, score or eligible")
+        d, on = (new - base) * eligible, eligible and score >= threshold
+        # Eligible, units, extra passes, edit change if always on, edit change if gated.
+        accounts.setdefault(account, np.zeros(5))[:] += (eligible, units, on, d, d * on)
     cells = np.array(list(accounts.values()))
 
     def value(x):
-        net, blind = x[..., 4], x[..., 3] * x[..., 2] / x[..., 0]
+        net, blind = x[..., 4], x[..., 3] * x[..., 2] / np.maximum(x[..., 0], 1)
         return np.stack([100 * net / x[..., 1], 100 * (net - blind) / x[..., 1]], -1)
 
     total = cells.sum(0)
@@ -136,11 +140,13 @@ def all_rows(rows, threshold, *, seed=970120, draws=8000):
         for k in range(0, draws, 256)])
     low, high = np.percentile(resampled, [2.5, 97.5], axis=0)
     net, excess = value(total)
-    return {"segments": int(total[0]), "accounts": len(cells), "coverage": float(total[2] / total[0]),
+    return {"segments": len(rows), "eligible": int(total[0]), "accounts": len(cells),
+            "coverage_all": float(total[2] / len(rows)),
+            "coverage_eligible": float(total[2] / total[0]) if total[0] else None,
             "net_pp": float(net), "net_ci95_pp": [float(low[0]), float(high[0])],
             "excess_pp": float(excess), "excess_ci95_pp": [float(low[1]), float(high[1])],
             "edits_saved_per_pass": {"gated": float(-total[4] / total[2]) if total[2] else None,
-                                     "always": float(-total[3] / total[0])}}
+                                     "always": float(-total[3] / total[0]) if total[0] else None}}
 
 
 def evaluate(groups, threshold, *, strict=False, seed=970120, draws=8000):
@@ -153,12 +159,13 @@ def evaluate(groups, threshold, *, strict=False, seed=970120, draws=8000):
         if any(len(groups[g]) != n for g, n in GROUPS.items()) or units != UNITS:
             raise ValueError("unexpected development shape")
     rng = np.random.default_rng(seed)
-    # Per metric: segments, units, gated segments, edit change if always on, edit change if gated.
+    # Per metric: eligible, units, gated segments, edit change if always on, edit change if gated.
     point, resampled = np.zeros((3, 5)), np.zeros((draws, 3, 5))
     for g, m in METRIC.items():
         a = np.asarray(groups[g], float)
-        on, d = a[:, 3] >= threshold, a[:, 2] - a[:, 1]
-        cells = np.column_stack((np.ones(len(a)), a[:, 0], on, d, d * on))
+        ok = a[:, 4]
+        on, d = (a[:, 3] >= threshold) * ok, (a[:, 2] - a[:, 1]) * ok
+        cells = np.column_stack((ok, a[:, 0], on, d, d * on))
         point[m] += cells.sum(0)
         for first in range(0, draws, 256):
             size = min(256, draws - first)
@@ -166,13 +173,14 @@ def evaluate(groups, threshold, *, strict=False, seed=970120, draws=8000):
 
     def deltas(x):
         always, gated = (100 * x[..., k] / x[..., 1] for k in (3, 4))
-        luck = always * x[..., 2] / x[..., 0]  # same coverage in each metric, chosen blindly
+        luck = always * x[..., 2] / np.maximum(x[..., 0], 1)  # same passes, drawn from eligible rows
         return np.stack([(v * WEIGHT).sum(-1) for v in (gated, always, gated - luck)], -1)
 
     ci = np.percentile(deltas(resampled), [2.5, 97.5], axis=0).T
     names = ("gated_minus_single", "always_minus_single", "gated_minus_random")
     return {"threshold": threshold, "segments": int(point[:, 0].sum()),
-            "coverage": dict(zip(("tw", "fleurs", "cv"), (point[:, 2] / point[:, 0]).tolist())),
+            "eligible": dict(zip(("tw", "fleurs", "cv"), point[:, 0].astype(int).tolist())),
+            "coverage_eligible": dict(zip(("tw", "fleurs", "cv"), (point[:, 2] / np.maximum(point[:, 0], 1)).tolist())),
             "delta_pp": dict(zip(names, deltas(point).tolist())), "ci95_pp": dict(zip(names, ci.tolist())),
             "auc_win_over_loss": auc(groups), "seed": seed, "draws": draws}
 

@@ -1,0 +1,46 @@
+# Copy outside the repository. Substitute one complete LAN or WAN route per alias.
+# No secrets or private-key material belong here.
+Host lab-fast
+    HostName REPLACE-FAST-ADDRESS.invalid
+    # Replace the generic SSH default with the FAST port in your private record.
+    Port 22
+    User REPLACE_FAST_ACCOUNT
+    StrictHostKeyChecking ask
+    ForwardAgent no
+    NumberOfPasswordPrompts 1
+
+Host lab-next
+    HostName REPLACE-NEXT-ADDRESS.invalid
+    # Replace the generic SSH default with the NEXT port in your private record.
+    Port 22
+    User REPLACE_NEXT_ACCOUNT
+    StrictHostKeyChecking ask
+    ForwardAgent no
+    NumberOfPasswordPrompts 1
+
+Host lab-pair
+    HostName REPLACE-PAIR-ADDRESS.invalid
+    # Replace the generic SSH default with the PAIR port in your private record.
+    Port 22
+    User REPLACE_PAIR_ACCOUNT
+    StrictHostKeyChecking ask
+    ForwardAgent no
+    NumberOfPasswordPrompts 1
+
+Host lab-store
+    HostName REPLACE-STORE-ADDRESS.invalid
+    # Replace the generic SSH default with the STORE port in your private record.
+    Port 22
+    User REPLACE_STORE_ACCOUNT
+    StrictHostKeyChecking ask
+    ForwardAgent no
+    NumberOfPasswordPrompts 1
+
+Host lab-board
+    HostName REPLACE-BOARD-ADDRESS.invalid
+    # Replace the generic SSH default with the BOARD port in your private record.
+    Port 22
+    User REPLACE_BOARD_ACCOUNT
+    StrictHostKeyChecking ask
+    ForwardAgent no
+    NumberOfPasswordPrompts 1

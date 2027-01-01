@@ -11,6 +11,8 @@
 | [paired.csv](../results/paired.csv) | 同條件下該方法相對 143 的結果 | 勝負按每段編輯次數，差值按字詞計分，負值較佳 |
 | [training.csv](../results/training.csv) | 量化版本的訓練設定與兩個權重檔案摘要 | `layers.npz` 和 `frontend.npz` 只留私有環境。別名 ctc81、dir96、res81 在伺服器分別是 resaux81、direction、resmore81，目錄前綴 `base96_tw_` |
 | [gpu_gap.csv](../results/gpu_gap.csv) | 全上下文、已知語言、貪婪解碼的 563 對樣本 | `train_sample` 從訓練來源配對抽樣，`dev` 為開發語音。微調浮點參照為 clean75，原始為 base_fp |
+| [gpu_counts.csv](../results/gpu_counts.csv) | GPU 各模型與資料組的段數、編輯數和分母 | 兩組段數相同，字詞分母不同 |
+| [saturation.csv](../results/saturation.csv) | 143 共 96 個投影的截幅與步距統計 | 僅訓練資料的局部數值誤差。[公式與事前條件](review.md) |
 
 `total_steps` 為當次分支設定的更新步數，`selected_step` 為匯出的檢查點。不可把異質分支、權重合併或種子相同的對照加總為單一模型訓練時間。`tw_hard` 是臺灣華語的硬標籤設定，英文及不同配方可能另外調整；此表只列各版共用欄位。`lr` 為設定的基準學習率。
 

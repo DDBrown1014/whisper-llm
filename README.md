@@ -3,7 +3,7 @@
 目標是讓使用者用臺灣華語或英文提問，中文用繁體中文回答，英文用英文回答。保留 Whisper 原始轉錄，將辨識、必要的確認、檢索、生成與播放分開計時。系統目前在改善語音辨識量化造成的損失。
 
 **交接快照　2027-01-01（臺灣時間）**  
-主線為多語 Whisper Base，96 個投影都採用三值權重與 4 位元活化。歷史基準為 `othercv143`。這是實驗編號，該次續訓跑了 12,288 步。新挑戰版仍在開發，尚未以 D、E 組計分。
+主線為多語 Whisper Base，96 個投影都採用三值權重與 4 位元活化。歷史基準為 `othercv143`。這是實驗編號，該次續訓跑了 12,288 步。本次四個新 QAT 分支都已跑完，沒有一個能同時改善三項辨識指標。兩個起點共用一次解碼的原音加權錯誤率為 15.60%，其中 FLEURS 英文略退步。仍以第 143 號為基準，D、E 組維持封存。
 
 ## 先讀這幾份文件
 
@@ -15,6 +15,7 @@
 | 查語料、模型世代及 QAT 做法 | [資料與訓練](docs/training.md) |
 | 核對板上速度、問答、麥克風和 FPGA 狀態 | [軟硬體驗證](docs/hardware.md) |
 | 查找歷次報告及現行分工 | [154 份報告索引](docs/history.md) 和 [最新實驗紀錄](docs/worklog.md) |
+| 確認 Claude 回覆、Codex 實驗與停止原因 | [審查及 96 個投影的檢查](docs/review.md) |
 | 分配審查工作或跑公開測試 | [給 Claude 的指令](docs/claude-task.md) 和 [數值與統計工具](docs/reproduce.md) |
 
 ## 在自己的環境重算
@@ -25,7 +26,7 @@
 python -B tools/check_results.py --json
 ~~~
 
-[70 個歷史候選](results/base70.csv) ／ [新實驗與噪音條件](results/development.csv) ／ [配對差異](results/paired.csv) ／ [訓練設定與權重摘要](results/training.csv) ／ [同設定 GPU 訓練與開發差距](results/gpu_gap.csv) ／ [讀表方式](docs/evaluation.md)
+[70 個歷史候選](results/base70.csv) ／ [新實驗與噪音條件](results/development.csv) ／ [配對差異](results/paired.csv) ／ [訓練設定與權重摘要](results/training.csv) ／ [同設定 GPU 訓練與開發差距](results/gpu_gap.csv) ／ [GPU 分子與分母](results/gpu_counts.csv) ／ [截幅統計](results/saturation.csv) ／ [讀表方式](docs/evaluation.md)
 
 ## 哪些數字能直接比較
 

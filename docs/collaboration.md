@@ -55,3 +55,8 @@
 - [99D](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8289867566) 對應 `6ae8d40`。雙方重算結果一致，停止以五個聲學特徵挑第二路。Codex 已補齊全部合資格啟動的配對區間。
 - [99E](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8290034780) 對應 `c18217f`。Claude 指出應先指定唯一種子，另查判語訓練帳號及近似句。Codex 已[固定選擇](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8290168455)，重建 12,000 段判語訓練指紋並另外標出 24 個近似句。
 - 以上版本均已納入 Codex 實驗分支。主線的 PR 決定保留給專案負責人。Claude 只審核公開結果，Codex 維護私有重播、資料分組、數值驗證及[實驗報告](trials99.md)。後續比較須用原先的組別，不可為了通過而更換種子。
+
+## 99F 及 100A
+
+- [99F 複核](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8290472489)後已補[投影誤差、注意力 KL 和混合前後端](mechanism.md)。96 層相對改善中位數未達 5%，不以其中 18 層重新決定是否放行。
+- [100A 設計](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8290669972)和[回覆](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8290691611)規定英文條件切換的先後、成本、兩個種子與原音及加噪檢查。[補定](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8290784820)保留 99E 的優先次序，兩者分開驗證。Codex 負責切換與資料一致性，Claude 負責摘要算術、分組解釋及反例。

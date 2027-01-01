@@ -107,6 +107,42 @@ def auc(groups):
     return good / pairs if pairs else None
 
 
+def all_rows(rows, threshold, *, seed=970120, draws=8000):
+    """Gate value on one metric, counting unchanged segments and the size of each change.
+
+    Rows are (account, units, baseline edits, second-pass edits, score). AUC sees only
+    the sign of changed rows; these figures also see wasted passes and large losses.
+    `excess_pp` compares with running the same number of passes blindly.
+    """
+    if not rows or draws < 1 or not math.isfinite(threshold):
+        raise ValueError("rows, positive draws and a finite threshold required")
+    accounts = {}
+    for account, units, base, new, score in rows:
+        if units < 1 or min(base, new) < 0 or not math.isfinite(score):
+            raise ValueError("invalid units, edits or score")
+        d, on = new - base, score >= threshold
+        # Segments, units, extra passes, edit change if always on, edit change if gated.
+        accounts.setdefault(account, np.zeros(5))[:] += (1, units, on, d, d * on)
+    cells = np.array(list(accounts.values()))
+
+    def value(x):
+        net, blind = x[..., 4], x[..., 3] * x[..., 2] / x[..., 0]
+        return np.stack([100 * net / x[..., 1], 100 * (net - blind) / x[..., 1]], -1)
+
+    total = cells.sum(0)
+    rng = np.random.default_rng(seed)
+    resampled = np.concatenate([
+        value(cells[rng.integers(0, len(cells), (min(256, draws - k), len(cells)))].sum(1))
+        for k in range(0, draws, 256)])
+    low, high = np.percentile(resampled, [2.5, 97.5], axis=0)
+    net, excess = value(total)
+    return {"segments": int(total[0]), "accounts": len(cells), "coverage": float(total[2] / total[0]),
+            "net_pp": float(net), "net_ci95_pp": [float(low[0]), float(high[0])],
+            "excess_pp": float(excess), "excess_ci95_pp": [float(low[1]), float(high[1])],
+            "edits_saved_per_pass": {"gated": float(-total[4] / total[2]) if total[2] else None,
+                                     "always": float(-total[3] / total[0])}}
+
+
 def evaluate(groups, threshold, *, strict=False, seed=970120, draws=8000):
     if set(groups) != set(GROUPS) or draws < 1 or not math.isfinite(threshold):
         raise ValueError("five known strata, positive draws and a finite threshold required")

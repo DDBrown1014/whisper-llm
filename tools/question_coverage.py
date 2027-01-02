@@ -56,3 +56,23 @@ def coverage(rows, lang):
                 counts[name][1].add(str(group))
                 counts[name][2].add(key)
     return {k: [n, len(units), len(labels)] for k, (n, units, labels) in counts.items()}
+
+
+def unselected_probability(sizes):
+    """Return the chance every row from a group escapes a stratified draw.
+
+    Each triple gives total rows, rows remaining and this group's rows
+    before sampling in one cell. Selections in distinct cells are independent.
+    """
+    result = 1.0
+    for total, left, owned in sizes:
+        if not all(type(v) is int for v in (total, left, owned)):
+            raise ValueError("counts must be integers")
+        if not (total > 0 and 0 <= left <= total and 0 <= owned <= total):
+            raise ValueError("counts out of range")
+        if left < owned:
+            result = 0.0
+        else:
+            for i in range(owned):
+                result *= (left - i) / (total - i)
+    return result

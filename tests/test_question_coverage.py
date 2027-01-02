@@ -57,3 +57,39 @@ class QuestionCoverage(unittest.TestCase):
         for first, second in zip(chain, chain[1:]):
             for col in COLUMNS:
                 self.assertTrue(all(a >= b for a, b in zip(groups[first][col], groups[second][col])))
+
+    def test_explicit_omissions(self):
+        from question_coverage import unselected_probability
+        from itertools import combinations, product
+        # Three owned rows, two in the first cell and one in the second.
+        samples = list(product(combinations(range(5), 3), combinations(range(4), 2)))
+        hits = sum(0 in x and 1 in x and 0 in y for x, y in samples)
+        self.assertAlmostEqual(unselected_probability([(5, 3, 2), (4, 2, 1)]), hits / len(samples))
+        self.assertEqual(unselected_probability([(5, 1, 2)]), 0.0)
+        self.assertEqual(unselected_probability([(1, 1, 1)]), 1.0)
+        with self.assertRaises(ValueError):
+            unselected_probability([(5, 1, 2), (5, 6, 1)])
+
+    def test_length_matched_expectation(self):
+        d = json.loads((ROOT / "results" / "matching110.json").read_text(encoding="utf8"))
+        groups = json.loads((ROOT / "results" / "questions110.json").read_text(encoding="utf8"))["groups"]
+        self.assertEqual(d["available"] - d["paired"], 3700)
+        self.assertEqual((d["seed"], d["draws"]), (110055, 8000))
+        self.assertEqual(d["start"], [groups["outside_train"][k][0] for k in d["columns"]])
+        self.assertEqual(d["observed"][1], [groups["outside_trial"][k][0] for k in d["columns"]])
+        lower, upper = d["simulated_quantiles"]
+        for i in range(4):
+            self.assertGreaterEqual(d["start"][i], d["observed"][0][i])
+            self.assertGreaterEqual(d["observed"][0][i], d["observed"][1][i])
+            for level in [0, 1]:
+                self.assertLessEqual(lower[level][i], d["observed"][level][i])
+                self.assertLessEqual(d["observed"][level][i], upper[level][i])
+                se = d["simulated_sd"][level][i] / d["draws"] ** .5
+                self.assertLess(abs(d["simulated_mean"][level][i] - d["expected"][level][i]), 4 * se)
+
+    def test_known_coverage_limits(self):
+        self.assertFalse(flags("Don't you agree?", 2, "en")[7])
+        self.assertFalse(flags("How far?\"", 2, "en")[7])
+        self.assertFalse(flags("何時到站？", 2, "zh-TW")[7])
+        # A quotation or fragment may still pass all three checks.
+        self.assertTrue(flags("他轉述她問的是什麼？", 2, "zh-TW")[7])

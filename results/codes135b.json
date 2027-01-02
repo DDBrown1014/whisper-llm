@@ -1,0 +1,260 @@
+{
+  "intersection": {
+    "G": {
+      "common": 3960,
+      "agree": 3957
+    },
+    "R": {
+      "common": 2622,
+      "agree": 2619
+    },
+    "N": {
+      "common": 21,
+      "agree": 15
+    },
+    "Gsmall": {
+      "common": 1160,
+      "agree": 1160
+    },
+    "Rsmall": {
+      "common": 683,
+      "agree": 683
+    }
+  },
+  "folds": [
+    {
+      "G": {
+        "n": 6647,
+        "proxy": -1.8193375584087335,
+        "rows": {
+          "used": 502,
+          "peak": 403,
+          "width": 2048,
+          "layer": 46,
+          "fraction": 0.623046875,
+          "effective": 58.65106403314426
+        },
+        "cols": {
+          "used": 3372,
+          "peak": 46,
+          "width": 512,
+          "layer": 2,
+          "fraction": 0.08984375,
+          "effective": 1148.8236563613198
+        },
+        "other": -1.4726216236557264,
+        "signed_ratio": 0.8094273747328896
+      },
+      "R": {
+        "n": 6647,
+        "proxy": 1.2708756532156258,
+        "rows": {
+          "used": 763,
+          "peak": 282,
+          "width": 2048,
+          "layer": 46,
+          "fraction": 0.26953125,
+          "effective": 124.7994062633287
+        },
+        "cols": {
+          "used": 3329,
+          "peak": 40,
+          "width": 512,
+          "layer": 38,
+          "fraction": 0.078125,
+          "effective": 1281.9558682721602
+        },
+        "other": 0.9444264769170267,
+        "signed_ratio": 0.7431305136166525
+      },
+      "N": {
+        "n": 6647,
+        "proxy": -0.0005758765036123492,
+        "rows": {
+          "used": 3944,
+          "peak": 13,
+          "width": 512,
+          "layer": 38,
+          "fraction": 0.025390625,
+          "effective": 2437.3922325812323
+        },
+        "cols": {
+          "used": 4171,
+          "peak": 10,
+          "width": 512,
+          "layer": 38,
+          "fraction": 0.01953125,
+          "effective": 2596.991065655675
+        },
+        "other": -0.0010768235544579285,
+        "signed_ratio": 1.8698862476646407
+      },
+      "Gsmall": {
+        "n": 1662,
+        "proxy": -0.7239381899416912,
+        "rows": {
+          "used": 81,
+          "peak": 263,
+          "width": 512,
+          "layer": 38,
+          "fraction": 0.513671875,
+          "effective": 14.713291928112582
+        },
+        "cols": {
+          "used": 1150,
+          "peak": 20,
+          "width": 512,
+          "layer": 38,
+          "fraction": 0.0390625,
+          "effective": 556.9040322580645
+        },
+        "other": -0.649107099084631,
+        "signed_ratio": 0.8966333149752918
+      },
+      "Rsmall": {
+        "n": 1662,
+        "proxy": 0.4220111909235129,
+        "rows": {
+          "used": 219,
+          "peak": 138,
+          "width": 2048,
+          "layer": 46,
+          "fraction": 0.158203125,
+          "effective": 41.5537503384782
+        },
+        "cols": {
+          "used": 1117,
+          "peak": 15,
+          "width": 512,
+          "layer": 38,
+          "fraction": 0.029296875,
+          "effective": 577.1508566652737
+        },
+        "other": 0.3642355814905045,
+        "signed_ratio": 0.86309460347112
+      }
+    },
+    {
+      "G": {
+        "n": 6647,
+        "proxy": -1.8189338659867644,
+        "rows": {
+          "used": 462,
+          "peak": 505,
+          "width": 2048,
+          "layer": 96,
+          "fraction": 0.61328125,
+          "effective": 57.592055164143304
+        },
+        "cols": {
+          "used": 3562,
+          "peak": 37,
+          "width": 512,
+          "layer": 38,
+          "fraction": 0.072265625,
+          "effective": 1311.3290297687947
+        },
+        "other": -1.4946235331507367,
+        "signed_ratio": 0.8217030652403128
+      },
+      "R": {
+        "n": 6647,
+        "proxy": 1.265684728634369,
+        "rows": {
+          "used": 762,
+          "peak": 211,
+          "width": 2048,
+          "layer": 96,
+          "fraction": 0.3203125,
+          "effective": 151.49656255464765
+        },
+        "cols": {
+          "used": 3375,
+          "peak": 30,
+          "width": 512,
+          "layer": 2,
+          "fraction": 0.05859375,
+          "effective": 1410.998914188995
+        },
+        "other": 0.9465631345300523,
+        "signed_ratio": 0.7478664418676851
+      },
+      "N": {
+        "n": 6647,
+        "proxy": -0.0017636829089221484,
+        "rows": {
+          "used": 4184,
+          "peak": 10,
+          "width": 512,
+          "layer": 38,
+          "fraction": 0.01953125,
+          "effective": 2700.8135582859586
+        },
+        "cols": {
+          "used": 4356,
+          "peak": 9,
+          "width": 512,
+          "layer": 38,
+          "fraction": 0.017578125,
+          "effective": 2782.8058827234363
+        },
+        "other": 0.00007239644055132,
+        "signed_ratio": -0.041048444811184415
+      },
+      "Gsmall": {
+        "n": 1662,
+        "proxy": -0.7145909111131914,
+        "rows": {
+          "used": 93,
+          "peak": 255,
+          "width": 512,
+          "layer": 38,
+          "fraction": 0.498046875,
+          "effective": 16.249641151140082
+        },
+        "cols": {
+          "used": 1177,
+          "peak": 22,
+          "width": 512,
+          "layer": 38,
+          "fraction": 0.04296875,
+          "effective": 586.7128292268479
+        },
+        "other": -0.6613238818035825,
+        "signed_ratio": 0.9254580089374081
+      },
+      "Rsmall": {
+        "n": 1662,
+        "proxy": 0.4082886763426359,
+        "rows": {
+          "used": 230,
+          "peak": 113,
+          "width": 512,
+          "layer": 50,
+          "fraction": 0.220703125,
+          "effective": 49.42640375049207
+        },
+        "cols": {
+          "used": 1074,
+          "peak": 15,
+          "width": 512,
+          "layer": 38,
+          "fraction": 0.029296875,
+          "effective": 596.339378238342
+        },
+        "other": 0.35946162602351706,
+        "signed_ratio": 0.8804104714426536
+      }
+    }
+  ],
+  "study": "135B",
+  "protocol": 8309183523,
+  "grad_batches": [
+    194,
+    194
+  ],
+  "passed": false,
+  "original_match": true,
+  "elapsed": 277.796,
+  "peak": 5018
+}

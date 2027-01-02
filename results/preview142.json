@@ -1,0 +1,37 @@
+{
+  "asr_projection_count": 96,
+  "board": false,
+  "bytes": 93067959,
+  "changed": [
+    "README.md",
+    "manifest.json",
+    "session96.py"
+  ],
+  "clarification": 288,
+  "decisions_matched": 432,
+  "displayed": 432,
+  "extra_keys": 0,
+  "files": 118,
+  "fpga": false,
+  "guarded": 216,
+  "invalid": 10,
+  "mic": false,
+  "model": "143",
+  "negative": 4,
+  "pcm_checked": 24,
+  "same_generation": 10,
+  "scope_combinations": 72,
+  "source": "132B",
+  "speaker": false,
+  "tests": 432,
+  "tokens": [
+    23,
+    37
+  ],
+  "unchanged": 115,
+  "version": "142A",
+  "study": "142A",
+  "pr": 8311658259,
+  "assignment": "interface preview",
+  "hypotheses_verified": "scripted paths only"
+}

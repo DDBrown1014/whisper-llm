@@ -1,0 +1,89 @@
+{
+  "asr_projection_count": 96,
+  "board": false,
+  "bytes": 93068009,
+  "changed": [
+    "README.md",
+    "manifest.json",
+    "session96.py"
+  ],
+  "clarification": 288,
+  "decisions_matched": 432,
+  "displayed": 432,
+  "extra_keys": 0,
+  "files": 118,
+  "fpga": false,
+  "guarded": 216,
+  "invalid": 10,
+  "menu": {
+    "en": {
+      "added": [
+        -51,
+        -4,
+        40
+      ],
+      "cases": 1320,
+      "compact": [
+        180,
+        194.5,
+        220
+      ],
+      "max_width": 69,
+      "old": [
+        164,
+        202,
+        246
+      ],
+      "preview": [
+        342,
+        378,
+        425
+      ],
+      "scope_items": 34
+    },
+    "tw": {
+      "added": [
+        -13,
+        -5,
+        3
+      ],
+      "cases": 1320,
+      "compact": [
+        58,
+        70,
+        78
+      ],
+      "max_width": 36,
+      "old": [
+        67,
+        75,
+        80
+      ],
+      "preview": [
+        114,
+        137,
+        150
+      ],
+      "scope_items": 34
+    }
+  },
+  "mic": false,
+  "model": "143",
+  "negative": 4,
+  "pcm_checked": 24,
+  "same_generation": 10,
+  "scope_combinations": 72,
+  "source": "132B",
+  "speaker": false,
+  "tests": 432,
+  "tokens": [
+    23,
+    37
+  ],
+  "unchanged": 115,
+  "version": "142B",
+  "study": "142B",
+  "pr": 8311842018,
+  "assignment": "interface preview",
+  "hypotheses_verified": "scripted paths only"
+}

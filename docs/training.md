@@ -21,9 +21,9 @@
 ## 訓練資料從哪裡來
 
 - **臺灣華語朗讀**沿用 [Common Voice 25 zh-TW](https://huggingface.co/datasets/OpenFormosa/common_voice_25_zh-TW) 及[臺灣口音分數](https://huggingface.co/datasets/JacobLinCool/common_voice_25_zh-TW_taiwan_accent)。主線選擇 zh-TW、分數至少 0.8，共 23,816 段。分數是篩選依據，無法證實所有人的母語。歷史 Tiny 做過其他中文對照，現行 Base 限臺灣華語及英文。
-- **連續口語**選取 [OpenFormosa 臺灣議事資料的固定版本](https://huggingface.co/datasets/OpenFormosa/parliament) `326ff01cd20fb0ba6404820504ef28f681ffc4ee`，上游為 [WorldSpeech](https://huggingface.co/datasets/disco-eth/WorldSpeech) 和[立法院議事轉播](https://ivod.ly.gov.tw/)。本專案依[資料卡](https://huggingface.co/datasets/OpenFormosa/parliament#license-and-attribution)保留 CC BY-NC 4.0 歸屬資訊，限非商業語音辨識研究。前兩批 5,966 段，另由 102,000 筆篩出 5,188 段，共 11,154 段、42.55 小時、3,422 場次。新批取約 8–18.5 秒，需與人工稿一致、自動稿距離不超過 10%，另檢查音質、字形和語速。這容易選到清晰語音，不能補足所有日常環境。
+- **連續口語**選取 [OpenFormosa 臺灣議事資料的固定版本](https://huggingface.co/datasets/OpenFormosa/parliament) `326ff01cd20fb0ba6404820504ef28f681ffc4ee`，上游為 [WorldSpeech](https://huggingface.co/datasets/disco-eth/WorldSpeech) 和[立法院議事轉播](https://ivod.ly.gov.tw/)。本專案依[資料卡](https://huggingface.co/datasets/OpenFormosa/parliament#license-and-attribution)保留 CC BY-NC 4.0 歸屬資訊，限非商業語音辨識研究。前兩批 5,966 段，另由 102,000 筆篩出 5,188 段，共 11,154 段、42.55 小時、3,422 個影片網址、184 個議事日。新批取約 8–18.5 秒，需與人工稿一致、自動稿距離不超過 10%，另檢查音質、字形和語速。這容易選到清晰語音，不能補足所有日常環境。
 - **英文**包含 [FLEURS](https://huggingface.co/datasets/google/fleurs)、[Common Voice 英文](https://huggingface.co/datasets/fixie-ai/common_voice_17_0) 和 [LibriSpeech](https://www.openslr.org/12/)。新一批 CV 使用版本 `34f78a43893414e7b6e271ba94c1d5e05f18b239`。不同分支使用不同子集。資料與權重請依來源條件在授權環境取得，這裡不散布語料。
-- **隔離規則**是先依可取得的帳號、場次、題號分隔，再比對音訊摘要、整句及近似文字。分數仍按原字形計算。無法排除跨資料庫的同一個人、重新錄製、裁切或預訓練重疊。
+- **隔離規則**是先依可取得的帳號、議事影片網址、題號分隔，再比對音訊摘要、整句及近似文字。分數仍按原字形計算。無法排除跨資料庫的同一個人、重新錄製、裁切或預訓練重疊。
 
 早期 177,992 段與擴充後 194,734 段均是跨配方候選池。不能視為單一模型看過的資料，亦不能把每次盤點相加。最新增的 CV 分片另行追蹤。配對試驗看[實驗紀錄](worklog.md)。
 
@@ -62,7 +62,7 @@
 | 開發 | 563 | 反覆選模和驗證，不能再當未知測試 |
 | A | 510 | 舊混合模型已評估 |
 | B | 416 | 256 華語、160 英文，分帳號保留，已揭曉 |
-| C | 512 | 200 個獨立議事場次，已揭曉 |
+| C | 512 | 200 個隔離的影片網址，已揭曉。同場會議可能有多個影片，未證明日期或發言人獨立 |
 | Q | 96 | 48 對合成問句，兩個音色，已揭曉 |
 | D | 512 | 320 華語、192 英文，正式候選凍結前封存 |
 | E | 256 | 160 華語、96 英文，下一次獨立驗收備用 |

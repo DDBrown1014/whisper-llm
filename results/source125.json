@@ -1,0 +1,28 @@
+{
+  "study": "125A",
+  "protocol": 8303569061,
+  "repo": "ivanzhu109/zh-taiwan",
+  "revision": "39068b335f9a2f793913512d6a3d621dba58303a",
+  "train_bytes": 446569472,
+  "seconds": 15939.849,
+  "valid_seconds": 0,
+  "stats": {
+    "all": 2698,
+    "any_ascii_letter": 2698,
+    "questions": 65,
+    "has_mandarin_and_latin": 2698,
+    "mono16000": 2698,
+    "1_to_10s": 2685
+  },
+  "funnel": {
+    "han_only": 0,
+    "length": 0,
+    "traditional": 0,
+    "sound": 0,
+    "novel": 0,
+    "unique": 0,
+    "unique_question": 0
+  },
+  "eligible_count": false,
+  "elapsed": 3.11
+}

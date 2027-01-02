@@ -62,3 +62,17 @@ class TestRouting(unittest.TestCase):
         self.flags = np.ones(4)
         with self.assertRaises(ValueError):
             self.run_case()
+
+    def test_groups_with_cancellations(self):
+        data = self.run_case()
+        g, r = data["nonzero_groups"], data["nonzero_clips"]
+        self.assertEqual(r["positive"][:6], [0, 0, 1, 0, 0, 1])
+        self.assertEqual(r["negative"][:6], [0, 0, 1, 0, 0, 0])
+        self.assertEqual(g["positive"][:6], [0, 0, 0, 0, 0, 1])
+        self.assertEqual(g["negative"][:6], [0, 0, 1, 0, 0, 0])
+        self.assertEqual((g["positive"][8], g["negative"][8]), (2, 0))
+        self.assertEqual((r["positive"][8], r["negative"][8]), (2, 1))
+        self.known[1, 2] = 1
+        result = self.run_case()
+        self.assertEqual(result["nonzero_groups"]["negative"][2], 0)
+        self.assertEqual(result["nonzero_groups"]["positive"][8], 1)

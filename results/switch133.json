@@ -1,0 +1,206 @@
+{
+  "stats": {
+    "ema": {
+      "encoder": {
+        "size": 18874368,
+        "parts": [
+          {
+            "events": 835,
+            "reverse": 30,
+            "distinct": 696,
+            "four_plus": 2,
+            "vs_initial": 605,
+            "max": 4
+          },
+          {
+            "events": 1913,
+            "reverse": 50,
+            "distinct": 1660,
+            "four_plus": 3,
+            "vs_initial": 1760,
+            "max": 4
+          },
+          {
+            "events": 1911,
+            "reverse": 42,
+            "distinct": 1697,
+            "four_plus": 3,
+            "vs_initial": 2663,
+            "max": 4
+          },
+          {
+            "events": 1820,
+            "reverse": 44,
+            "distinct": 1605,
+            "four_plus": 4,
+            "vs_initial": 3295,
+            "max": 4
+          }
+        ],
+        "all": {
+          "events": 6479,
+          "reverse": 166,
+          "distinct": 4378,
+          "four_plus": 148,
+          "vs_initial": 3295,
+          "max": 8
+        }
+      },
+      "decoder": {
+        "size": 25165824,
+        "parts": [
+          {
+            "events": 2950,
+            "reverse": 122,
+            "distinct": 2386,
+            "four_plus": 18,
+            "vs_initial": 1996,
+            "max": 5
+          },
+          {
+            "events": 5467,
+            "reverse": 130,
+            "distinct": 4680,
+            "four_plus": 12,
+            "vs_initial": 4887,
+            "max": 5
+          },
+          {
+            "events": 4849,
+            "reverse": 104,
+            "distinct": 4212,
+            "four_plus": 5,
+            "vs_initial": 6726,
+            "max": 4
+          },
+          {
+            "events": 4529,
+            "reverse": 110,
+            "distinct": 3909,
+            "four_plus": 9,
+            "vs_initial": 7985,
+            "max": 4
+          }
+        ],
+        "all": {
+          "events": 17795,
+          "reverse": 466,
+          "distinct": 11130,
+          "four_plus": 546,
+          "vs_initial": 7985,
+          "max": 9
+        }
+      }
+    },
+    "live": {
+      "encoder": {
+        "size": 18874368,
+        "parts": [
+          {
+            "events": 2606,
+            "reverse": 463,
+            "distinct": 1616,
+            "four_plus": 85,
+            "vs_initial": 1158,
+            "max": 9
+          },
+          {
+            "events": 4603,
+            "reverse": 885,
+            "distinct": 2683,
+            "four_plus": 185,
+            "vs_initial": 2291,
+            "max": 8
+          },
+          {
+            "events": 4386,
+            "reverse": 875,
+            "distinct": 2569,
+            "four_plus": 159,
+            "vs_initial": 3059,
+            "max": 9
+          },
+          {
+            "events": 4007,
+            "reverse": 755,
+            "distinct": 2394,
+            "four_plus": 152,
+            "vs_initial": 3568,
+            "max": 9
+          }
+        ],
+        "all": {
+          "events": 15602,
+          "reverse": 2978,
+          "distinct": 5888,
+          "four_plus": 1485,
+          "vs_initial": 3568,
+          "max": 15
+        }
+      },
+      "decoder": {
+        "size": 25165824,
+        "parts": [
+          {
+            "events": 8269,
+            "reverse": 1491,
+            "distinct": 4958,
+            "four_plus": 293,
+            "vs_initial": 3541,
+            "max": 12
+          },
+          {
+            "events": 11941,
+            "reverse": 2143,
+            "distinct": 7099,
+            "four_plus": 441,
+            "vs_initial": 6012,
+            "max": 14
+          },
+          {
+            "events": 10588,
+            "reverse": 1912,
+            "distinct": 6327,
+            "four_plus": 367,
+            "vs_initial": 7480,
+            "max": 8
+          },
+          {
+            "events": 9868,
+            "reverse": 1745,
+            "distinct": 5853,
+            "four_plus": 343,
+            "vs_initial": 8584,
+            "max": 8
+          }
+        ],
+        "all": {
+          "events": 40666,
+          "reverse": 7291,
+          "distinct": 14555,
+          "four_plus": 4079,
+          "vs_initial": 8584,
+          "max": 19
+        }
+      }
+    }
+  },
+  "last_diff": {
+    "encoder": 689,
+    "decoder": 1673
+  },
+  "late_events": 13109,
+  "late_reverse": 300,
+  "four_plus": 694,
+  "eligible": false,
+  "study": "133A",
+  "protocol": 8307894182,
+  "steps": 512,
+  "seed": 101093,
+  "reference_steps": 3072,
+  "torch": "2.7.0",
+  "reproduced": 512,
+  "parameters": 44040192,
+  "seconds": 438.06,
+  "peak": 7338
+}

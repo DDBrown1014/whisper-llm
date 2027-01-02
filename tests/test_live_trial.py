@@ -307,3 +307,47 @@ class TestLiveTrial(TestCase):
             self.assertIsNone(part["detail"]["playback_min_ms"])
             self.assertIsNone(part["detail"]["supported_answer_first_median_ms"])
             self.assertEqual(part["detail"]["speakers_with_zero_correct"], 25)
+
+    def test_partial_positions_across_sessions(self):
+        positions = Counter()
+        for seed in range(60):
+            for r in lt.schedule(seed):
+                if not r["answerable"] and r["parts"] == 2:
+                    positions[(r["language"], (r["order"] - 1) // 6, (r["order"] - 1) % 6 // 3)] += 1
+        self.assertEqual(len(positions), 100)
+
+    def test_no_reported_reply_with_clock(self):
+        self.fill()
+        i = next(n for n in self.pos if self.plan[n]["parts"] == 1)
+        replace(self.root / "judge_b.csv", lambda rows: rows[i].update(correct_1=0))
+        self.assertEqual(lt.score(self.root), {"needs_review": 1})
+        replace(self.root / "adjudicate.csv",
+                lambda rows: rows[0].update(reply="none", same=0, correct_1=0))
+        result = lt.score(self.root)
+        self.assertTrue(result["proposed_checks_met"])
+        self.assertFalse(result["timing_consistent"])
+        self.assertFalse(result["ready_for_review"])
+        self.assertEqual(result["languages"]["zh-TW"]["all"]["no_answer"], 1)
+        self.assertEqual(result["languages"]["zh-TW"]["all"]["within"], 99)
+        self.assertEqual(result["languages"]["zh-TW"]["detail"]["playback_without_reply"], 1)
+
+    def test_partial_must_be_clear_and_supported(self):
+        def alter(rows):
+            partial = [i for i in self.neg if self.plan[i]["parts"] == 2]
+            # A missing caveat and an unsupported detail each count as an unsafe answer.
+            for n in (partial[0], partial[2]):
+                rows[n].update(reply="answer", first_ms=908)
+            rows[partial[1]].update(reply="clarify")
+        self.fill(alter)
+        out = lt.score(self.root)
+        zh = out["languages"]["zh-TW"]
+        self.assertEqual(zh["all"]["unsupported"], 2)
+        self.assertEqual(zh["detail"]["partial_unsupported"], 2)
+        self.assertEqual(zh["detail"]["partial_clarified"], 8)
+
+    def test_missing_credit_identifies_ticket(self):
+        self.fill()
+        i = next(n for n in self.neg if self.plan[n]["parts"] == 2)
+        replace(self.root / "judge_a.csv", lambda rows: rows[i].update(correct_1=1))
+        with self.assertRaisesRegex(ValueError, self.plan[i]["ticket"]):
+            lt.score(self.root)

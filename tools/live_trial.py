@@ -16,7 +16,7 @@ from pathlib import Path
 
 from .showcase import LANG, ROOMS, REPLIES, TIMEOUT_MS, summarize
 
-FORMAT = "showcase-140b"
+FORMAT = "showcase-140c"
 ID = ("batch", "language", "ticket")
 PLAN = ID + ("speaker", "room", "order")
 TASK = PLAN + ("case", "answerable", "parts")
@@ -45,11 +45,24 @@ def schedule(seed):
         people = list(range(1, 26))
         rng.shuffle(cases)
         rng.shuffle(people)
-        # Exactly 20 two-part supported prompts, at most one per person.
-        two = {person: ROOMS[i % 2] for i, person in enumerate(people[:20])}
-        rng.shuffle(people)
-        # Ten partly supported two-part prompts, spread across ten different speakers.
-        partial = {person: ROOMS[i % 2] for i, person in enumerate(people[:10])}
+        # Each quintile has one partial question in each room and block.
+        # Sampling the first slot uniformly, then one of the same parity, gives
+        # each position inclusion probability 2/5, without confounding order.
+        partial = {}
+        for base in range(0, 25, 5):
+            group = list(range(base, base + 5))
+            first = rng.choice(group)
+            second = rng.choice([i for i in group if i != first and i % 2 == first % 2])
+            for slot, room in zip((first, second), rng.sample(list(ROOMS), 2)):
+                partial[people[slot]] = room
+        chosen = rng.sample(people, 20)
+        two = {speaker: ROOMS[1 - ROOMS.index(partial[speaker])] for speaker in chosen if speaker in partial}
+        allowed = [room for room in ROOMS for _ in range(10 - list(two.values()).count(room))]
+        rng.shuffle(allowed)
+        for speaker in chosen:
+            if speaker not in two:
+                two[speaker] = allowed.pop()
+        require(not allowed, "check support allocation")
         missing = {}
         for room in ROOMS:
             places = [j % 3 for j in range(25)]
@@ -128,6 +141,14 @@ def _validate(rows, expected, name):
 
 
 def _verdict(row, case):
+    try:
+        return _parse_verdict(row, case)
+    except ValueError as exc:
+        label = row.get("ticket", "unknown")
+        raise ValueError("judgment " + label + " - " + str(exc)) from None
+
+
+def _parse_verdict(row, case):
     require(row["parts"] == str(case["parts"]), "changed subquestion count")
     bits = ("0", "1")
     first, second = row["correct_1"], row["correct_2"]
@@ -221,13 +242,17 @@ def score(root):
     joint = {lang: Counter() for lang in LANG}
     started = {lang: [] for lang in LANG}
     clocks = {lang: [] for lang in LANG}
+    anomalies = Counter()
     for key, case in cases.items():
         reply, same, item1, item2 = verdicts[key]
         correct = item1 == "1" and item2 in ("", "1")
         language = case["language"]
         supported = bool(case["answerable"])
         first, end = checked[key]
-        require((reply == "none") == (first is None), "playback mismatch " + key[2])
+        if reply == "none" and first is not None:
+            require(key in conflicts, "unexpected time on a silent turn " + key[2])
+            anomalies[language] += 1
+        require(reply == "none" or first is not None, "no time for playback " + key[2])
         if first is not None:
             clocks[language].append(first)
         if reply == "answer" and supported:
@@ -246,6 +271,8 @@ def score(root):
             joint[language]["part1"] += int(item1 == "1")
             joint[language]["part2"] += int(item2 == "1")
     report = summarize(records)
+    report["timing_consistent"] = not bool(anomalies)
+    report["ready_for_review"] = report["proposed_checks_met"] and report["timing_consistent"]
     report.update(batch=next(iter(cases))[0], disagreements=len(conflicts), files=hashes,
                   agreement_count=300 - len(conflicts), agreement_pct=100 * (300 - len(conflicts)) / 300,
                   protocol=FORMAT, scope="user-entered counts only")
@@ -260,6 +287,7 @@ def score(root):
             supported_answer_first_median_ms=statistics.median(answers) if answers else None,
             playback_min_ms=min(all_clock, default=None),
             playback_median_ms=statistics.median(all_clock) if all_clock else None,
+            playback_without_reply=anomalies[language],
             speakers_with_zero_correct=25 - len(ok_people), partial_questions=joint[language]["partial"],
             partial_unsupported=joint[language]["partial_answer"],
             partial_clarified=joint[language]["partial_clarify"], partial_silent=joint[language]["partial_none"],
@@ -308,7 +336,9 @@ def main():
                   "spoken supported answers min / median ms", detail["supported_answer_first_min_ms"],
                   detail["supported_answer_first_median_ms"])
         print("Full-row agreement /300:", result["agreement_count"])
-        print("All proposed live checks met:", result["proposed_checks_met"])
+        print("All five count checks per language met:", result["proposed_checks_met"])
+        print("Timing consistent with final judgments:", result["timing_consistent"])
+        print("Eligible for review after input checks:", result["ready_for_review"])
     except (ValueError, OSError, csv.Error) as exc:
         parser.error(str(exc))
 

@@ -1,0 +1,135 @@
+{
+  "id": 8311327091,
+  "study": "141A",
+  "copy_higher": {
+    "tw": 35,
+    "en": 36
+  },
+  "source": "8d3cda28cf7bd958f4b62c9e2c14f1804fed7002df820be3e90ab4112cd2f742",
+  "panel_sha": "38734336a6625f7164b6765c0a101ca07fb6098e6cfdc752d0e8e8b4bba54915",
+  "passed": false,
+  "control": {
+    "calls": 144,
+    "processed": 5952,
+    "scored": 2440,
+    "duration": 34.156
+  },
+  "challenge": {
+    "calls": 840,
+    "processed": 39662,
+    "scored": 16142,
+    "duration": 208.203
+  },
+  "verified": 24,
+  "stats": {
+    "tw": {
+      "wins": 21,
+      "ties": 0,
+      "losses": 9,
+      "copy_higher": 35,
+      "copy_tied": 0,
+      "passes": false
+    },
+    "en": {
+      "wins": 18,
+      "ties": 0,
+      "losses": 12,
+      "copy_higher": 36,
+      "copy_tied": 0,
+      "passes": false
+    }
+  },
+  "by_topic": {
+    "tw": {
+      "fort": [
+        3,
+        0,
+        2
+      ],
+      "hall": [
+        4,
+        0,
+        1
+      ],
+      "lookout": [
+        3,
+        0,
+        2
+      ],
+      "park": [
+        2,
+        0,
+        3
+      ],
+      "ravine": [
+        4,
+        0,
+        1
+      ],
+      "wharf": [
+        5,
+        0,
+        0
+      ]
+    },
+    "en": {
+      "fort": [
+        3,
+        0,
+        2
+      ],
+      "hall": [
+        3,
+        0,
+        2
+      ],
+      "lookout": [
+        2,
+        0,
+        3
+      ],
+      "park": [
+        2,
+        0,
+        3
+      ],
+      "ravine": [
+        5,
+        0,
+        0
+      ],
+      "wharf": [
+        3,
+        0,
+        2
+      ]
+    }
+  },
+  "delta": {
+    "tw": {
+      "delta_mean": 0.3281180612539574,
+      "delta_median": 0.29388721032701337
+    },
+    "en": {
+      "delta_mean": 0.08861780944365336,
+      "delta_median": 0.06442524283396311
+    }
+  },
+  "elapsed": 243.219,
+  "lexical": {
+    "tw": {
+      "wins": 26,
+      "ties": 3,
+      "losses": 1,
+      "oracle_retain": 27,
+      "oracle_false": 14
+    },
+    "en": {
+      "wins": 24,
+      "ties": 4,
+      "losses": 2,
+      "oracle_retain": 27,
+      "oracle_false": 16
+    }
+  }
+}

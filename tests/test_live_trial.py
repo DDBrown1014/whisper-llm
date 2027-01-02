@@ -17,6 +17,9 @@ def replace(path, change):
         reader = csv.DictReader(f)
         fields = list(reader.fieldnames)
         rows = list(reader)
+    if path.name in ("judge_a.csv", "judge_b.csv", "adjudicate.csv"):
+        order = {x["ticket"]: i for i, x in enumerate(lt.schedule(140021))}
+        rows.sort(key=lambda r: order[r["ticket"]])
     change(rows)
     with path.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fields)
@@ -70,7 +73,10 @@ class TestLiveTrial(TestCase):
                 part = [r for r in rows if r["language"] == lang]
                 self.assertEqual(sorted(r["case"] for r in part), list(range(1, 151)))
                 self.assertEqual([r["order"] for r in part], list(range(1, 151)))
-                dual = [r for r in part if r["parts"] == 2]
+                dual = [r for r in part if r["parts"] == 2 and r["answerable"]]
+                partial = [r for r in part if r["parts"] == 2 and not r["answerable"]]
+                self.assertEqual(Counter(r["room"] for r in partial), {"quiet": 5, "noise": 5})
+                self.assertEqual(len({r["speaker"] for r in partial}), 10)
                 self.assertEqual(Counter(r["room"] for r in dual), {"quiet": 10, "noise": 10})
                 self.assertEqual(len({r["speaker"] for r in dual}), 20)
                 self.assertTrue(all(r["answerable"] for r in dual))
@@ -233,3 +239,71 @@ class TestLiveTrial(TestCase):
                 counts = Counter((r["order"] - 1) % 3 for r in self.plan
                                  if r["room"] == room and r["language"] == lang and not r["answerable"])
                 self.assertEqual(sorted(counts.values()), [8, 8, 9])
+
+    def test_seconds_and_zero_duration_do_not_pass(self):
+        self.fill()
+        path = self.root / "time.csv"
+        for first, end in ((12, 14400), (1, 1), (500, 500), (499, 940)):
+            replace(path, lambda rows: [r.update(first_ms=first, end_ms=end) for r in rows])
+            with self.assertRaisesRegex(ValueError, self.plan[0]["ticket"]):
+                lt.score(self.root)
+            self.assertFalse((self.root / "review_lock.json").exists())
+        replace(path, lambda rows: [r.update(first_ms=500, end_ms=501) for r in rows])
+        out = lt.score(self.root)
+        self.assertEqual(out["languages"]["zh-TW"]["detail"]["playback_min_ms"], 500)
+
+    def test_order_is_not_visible_to_judges(self):
+        a, b = [[r["ticket"] for r in lt._read(self.root / (p + ".csv"), lt.JUDGE)]
+                for p in lt.PANELS]
+        expected = [r["ticket"] for r in self.plan]
+        self.assertEqual(set(a), set(b))
+        self.assertEqual(set(a), set(expected))
+        self.assertNotIn(expected, (a, b))
+        self.assertNotEqual(a, b)
+
+    def test_verify_clocks_before_third_review_and_freeze(self):
+        self.fill()
+        i = self.pos[0]
+        replace(self.root / "judge_a.csv", lambda rows: rows[i].update(same=0))
+        replace(self.root / "time.csv", lambda rows: rows[i].update(first_ms=""))
+        third = self.root / "adjudicate.csv"
+        with self.assertRaisesRegex(ValueError, self.plan[i]["ticket"]):
+            lt.score(self.root)
+        self.assertFalse(third.exists())
+        replace(self.root / "time.csv", lambda rows: rows[i].update(first_ms=1100))
+        self.assertEqual(lt.score(self.root), {"needs_review": 1})
+        receipt = self.root / "review_lock.json"
+        immutable = receipt.read_bytes()
+        self.assertEqual(json.loads(immutable)["disagreements"], 1)
+        third.unlink()
+        (self.root / "judge_b.csv").write_bytes((self.root / "judge_a.csv").read_bytes())
+        with self.assertRaisesRegex(ValueError, "changed inputs"):
+            lt.score(self.root)
+        self.assertEqual(immutable, receipt.read_bytes())
+
+    def test_partial_and_zero_speaker(self):
+        def modify(rows):
+            for i in self.pos:
+                if rows[i]["speaker"] in (1, 2):
+                    rows[i].update(correct=False)
+        self.fill(modify)
+        output = lt.score(self.root)
+        self.assertTrue(output["proposed_checks_met"])
+        data = output["languages"]["zh-TW"]["detail"]
+        self.assertEqual(data["speakers_with_zero_correct"], 2)
+        self.assertEqual(data["partial_questions"], 10)
+        self.assertEqual(data["partial_clarified"], 10)
+        self.assertEqual(data["partial_unsupported"], 0)
+        self.assertEqual(data["supported_answer_first_median_ms"], 3940)
+
+    def test_all_silent_has_no_valid_latencies(self):
+        def modify(rows):
+            for r in rows:
+                r.update(reply="none", correct=False, same=False, first_ms=None)
+        self.fill(modify)
+        report = lt.score(self.root)
+        self.assertFalse(report["proposed_checks_met"])
+        for part in report["languages"].values():
+            self.assertIsNone(part["detail"]["playback_min_ms"])
+            self.assertIsNone(part["detail"]["supported_answer_first_median_ms"])
+            self.assertEqual(part["detail"]["speakers_with_zero_correct"], 25)

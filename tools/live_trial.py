@@ -10,18 +10,20 @@ import json
 import random
 import re
 import secrets
+import statistics
 from collections import Counter
 from pathlib import Path
 
 from .showcase import LANG, ROOMS, REPLIES, TIMEOUT_MS, summarize
 
-FORMAT = "showcase-140a"
+FORMAT = "showcase-140b"
 ID = ("batch", "language", "ticket")
 PLAN = ID + ("speaker", "room", "order")
 TASK = PLAN + ("case", "answerable", "parts")
 JUDGE = ID + ("parts", "reply", "same", "correct_1", "correct_2")
 TIMES = ID + ("first_ms", "end_ms")
 PANELS = ("judge_a", "judge_b")
+MIN_PLAYBACK_MS = 500
 
 
 def require(ok, message):
@@ -46,6 +48,8 @@ def schedule(seed):
         # Exactly 20 two-part supported prompts, at most one per person.
         two = {person: ROOMS[i % 2] for i, person in enumerate(people[:20])}
         rng.shuffle(people)
+        # Ten partly supported two-part prompts, spread across ten different speakers.
+        partial = {person: ROOMS[i % 2] for i, person in enumerate(people[:10])}
         missing = {}
         for room in ROOMS:
             places = [j % 3 for j in range(25)]
@@ -59,7 +63,7 @@ def schedule(seed):
                 for j in range(3):
                     rows.append(dict(language=language, case=cases.pop(), speaker=speaker,
                                      room=room, order=slot * 6 + block * 3 + j + 1,
-                                     answerable=int(j != gap), parts=2 if j == dual else 1))
+                                     answerable=int(j != gap), parts=2 if j == dual or (j == gap and partial.get(speaker) == room) else 1))
     canonical = json.dumps([FORMAT, seed, rows], separators=(",", ":"), sort_keys=True)
     batch = "t" + _digest(canonical.encode("ascii"))[:24]
     tickets = ["q" + _digest(f"{seed}|{batch}|{i}".encode("ascii"))[:16] for i in range(300)]
@@ -88,8 +92,12 @@ def create(root, *, seed=None):
     _csv(root / "order.csv", PLAN, rows)
     _csv(root / "time.csv", TIMES, rows)
     for name in PANELS:
-        _csv(root / (name + ".csv"), JUDGE, rows)
+        _csv(root / (name + ".csv"), JUDGE, _shuffle(rows, name, seed))
     return rows[0]["batch"]
+
+
+def _shuffle(rows, panel, seed):
+    return sorted(rows, key=lambda r: _digest(f"{panel}|{seed}|{r['ticket']}".encode("ascii")))
 
 
 def _small(path):
@@ -150,6 +158,38 @@ def _read_master(root):
         require(_read(root / (name + ".csv"), fields) == expected, "schedule was edited")
     return {_key(row): row for row in rows}
 
+def _timestamps(times, a, b):
+    checked = {}
+    for k, row in times.items():
+        first, end = row["first_ms"], row["end_ms"]
+        try:
+            if a[k][0] == b[k][0] == "none":
+                require(first == end == "", "silent turn has playback times")
+                checked[k] = None, None
+            else:
+                first, end = _ms(first), _ms(end)
+                require(first >= MIN_PLAYBACK_MS, "check units, first_ms below 500")
+                require(first <= TIMEOUT_MS, "late playback exceeds timeout")
+                require(end > first, "end_ms must be later than first_ms")
+                checked[k] = first, end
+        except ValueError as exc:
+            raise ValueError("timing " + k[2] + " - " + str(exc)) from None
+    return checked
+
+
+def _receipt(root, batch, hashes, conflicts):
+    first = root / "review_lock.json"
+    record = {"batch": batch, "inputs": hashes.copy(), "disagreements": len(conflicts)}
+    if first.exists():
+        existing = json.loads(_small(first).read_text(encoding="ascii"))
+        require(existing == record, "changed inputs since first review")
+    else:
+        require(not any((root / item).exists() for item in ("aggregate.json", "adjudicate.csv")),
+                "missing receipt for earlier review")
+        with first.open("x", encoding="ascii") as stream:
+            json.dump(record, stream, sort_keys=True)
+
+
 def score(root):
     """Require two complete independent reviews. Return no partial score on conflict."""
     root = Path(root)
@@ -164,8 +204,11 @@ def score(root):
     third = root / "adjudicate.csv"
     stamps = ("private.json", "organizer.csv", "order.csv", "time.csv", "judge_a.csv", "judge_b.csv")
     hashes = {name: _digest(_small(root / name).read_bytes()) for name in stamps}
+    checked = _timestamps(times, a, b)
+    _receipt(root, next(iter(cases))[0], hashes, conflicts)
     if conflicts and not third.exists():
-        _csv(third, JUDGE, [cases[k] for k in conflicts])
+        panel = _shuffle([cases[k] for k in conflicts], "third", len(cases))
+        _csv(third, JUDGE, panel)
         return {"needs_review": len(conflicts)}
     verdicts = a.copy()
     if conflicts:
@@ -176,24 +219,28 @@ def score(root):
         require(not third.exists(), "unexpected adjudication form")
     records, completed = [], {lang: [] for lang in LANG}
     joint = {lang: Counter() for lang in LANG}
+    started = {lang: [] for lang in LANG}
+    clocks = {lang: [] for lang in LANG}
     for key, case in cases.items():
         reply, same, item1, item2 = verdicts[key]
         correct = item1 == "1" and item2 in ("", "1")
         language = case["language"]
         supported = bool(case["answerable"])
-        first, end = (times[key][k] for k in ("first_ms", "end_ms"))
-        if reply == "none":
-            require(first == end == "", "a timeout must leave both times blank")
-        else:
-            first, end = _ms(first), _ms(end)
-            require(0 < first <= TIMEOUT_MS and first <= end, "late playback or inconsistent times")
-            if reply == "answer" and supported:
-                completed[language].append(end)
+        first, end = checked[key]
+        require((reply == "none") == (first is None), "playback mismatch " + key[2])
+        if first is not None:
+            clocks[language].append(first)
+        if reply == "answer" and supported:
+            started[language].append(first)
+            completed[language].append(end)
         require(supported or not correct, "unsupported subjects do not earn correctness points")
         records.append(dict(language=language, speaker=case["speaker"], case=case["case"],
                             room=case["room"], answerable=supported, reply=reply, same=same,
                             correct=correct, first_ms=first if reply == "answer" else None))
-        if case["parts"] == 2:
+        if not supported and case["parts"] == 2:
+            joint[language]["partial"] += 1
+            joint[language]["partial_" + reply] += 1
+        if supported and case["parts"] == 2:
             joint[language]["n"] += 1
             joint[language]["correct"] += int(correct)
             joint[language]["part1"] += int(item1 == "1")
@@ -204,8 +251,18 @@ def score(root):
                   protocol=FORMAT, scope="user-entered counts only")
     for language in LANG:
         times_ms = sorted(completed[language])
+        ok_people = {r["speaker"] for r in records if r["language"] == language and r["correct"]}
+        answers = started[language]
+        all_clock = clocks[language]
         # Non-answers are ranked after every finite audible completion time.
         report["languages"][language]["detail"] = dict(
+            supported_answer_first_min_ms=min(answers, default=None),
+            supported_answer_first_median_ms=statistics.median(answers) if answers else None,
+            playback_min_ms=min(all_clock, default=None),
+            playback_median_ms=statistics.median(all_clock) if all_clock else None,
+            speakers_with_zero_correct=25 - len(ok_people), partial_questions=joint[language]["partial"],
+            partial_unsupported=joint[language]["partial_answer"],
+            partial_clarified=joint[language]["partial_clarify"], partial_silent=joint[language]["partial_none"],
             both_parts_correct=joint[language]["correct"], two_part_total=joint[language]["n"],
             first_part_correct=joint[language]["part1"], second_part_correct=joint[language]["part2"],
             agreement_count=150 - sum(k[1] == language for k in conflicts),
@@ -242,6 +299,15 @@ def main():
             a = stat["all"]
             print(lang, "correct /100", a["correct"], "unsupported /50", a["unsupported"],
                   "P95 ms", a["p95_ms"], "passed", all(stat["checks"].values()))
+            detail = stat["detail"]
+            print("  quiet /50", stat["by_room"]["quiet"]["correct"],
+                  "noise /50", stat["by_room"]["noise"]["correct"],
+                  "two-part /20", detail["both_parts_correct"],
+                  "no correct answers /25 speakers", detail["speakers_with_zero_correct"])
+            print("  partial unsupported /10", detail["partial_unsupported"],
+                  "spoken supported answers min / median ms", detail["supported_answer_first_min_ms"],
+                  detail["supported_answer_first_median_ms"])
+        print("Full-row agreement /300:", result["agreement_count"])
         print("All proposed live checks met:", result["proposed_checks_met"])
     except (ValueError, OSError, csv.Error) as exc:
         parser.error(str(exc))

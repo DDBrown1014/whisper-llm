@@ -76,3 +76,18 @@ class FixedMeasurements(unittest.TestCase):
         formal = read("paired106c.json")
         for a, b in zip(pairs["main"]["reference"]["delta_pp"], formal["joint"]["delta_pp"]):
             self.assertAlmostEqual(a, b)
+
+    def test_short(self):
+        series = self.check_series("stability121.json")
+        self.assertEqual(series["seed"], 121052)
+        models = series["models"]
+        base, control, new = [models[k] for k in ("othercv143", "maskdxb106", "stable121")]
+        x = new["rows"][0]
+        old = base["rows"][0]
+        primary = (x["score"] < control["rows"][0]["score"] and
+                   all(a <= b for a, b in zip(x["edits"], old["edits"])) and
+                   x["edits"] != old["edits"] and x["wrong"] <= 1 and x["caps"] == 0)
+        secondary = (new["mean"] < min(base["mean"], control["mean"])
+                     and new["sensitivity"] < base["sensitivity"])
+        self.assertEqual(series["advance"], dict(primary=primary, secondary=secondary,
+                                                 both=primary and secondary))

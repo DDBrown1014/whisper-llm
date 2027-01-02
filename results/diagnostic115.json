@@ -1,0 +1,180 @@
+{
+  "study": 115,
+  "protocol": 8298952579,
+  "sampling": {
+    "tw": {
+      "checked": {
+        "audio_invalid": 22,
+        "ok": 6746
+      },
+      "count": 2048,
+      "dropped": {},
+      "goal": 2048,
+      "groups": 1987,
+      "groups_valid": 1987,
+      "lang": "tw",
+      "models": 0,
+      "multiplicity": {
+        "1": 1926,
+        "2": 61
+      },
+      "n": 103,
+      "protocol": 8298952579,
+      "schema": 1,
+      "seconds": 27805.5194375,
+      "seed": 115101,
+      "stats": {
+        "after_cer": 20645,
+        "after_length": 16391,
+        "all_groups": 2031,
+        "before_cer": 32808,
+        "capacity": 4259,
+        "eligible": 6768,
+        "new_groups": 1996,
+        "prior_group": 121,
+        "prior_segment": 0,
+        "prior_text": 3,
+        "qualified": 6892,
+        "rows": 103000,
+        "unique_text": 6768,
+        "verified": 103
+      },
+      "duration": [
+        10.016,
+        11.4948125,
+        13.21603125,
+        15.535953124999999,
+        18.48
+      ],
+      "under5": 0,
+      "atleast10": 2048,
+      "units": 109998
+    },
+    "en": {
+      "checked": {
+        "ok": 2572
+      },
+      "count": 2048,
+      "dropped": {},
+      "goal": 2048,
+      "groups": 2048,
+      "groups_valid": 2241,
+      "lang": "en",
+      "models": 0,
+      "multiplicity": {
+        "1": 2048
+      },
+      "n": 6,
+      "protocol": 8298952579,
+      "schema": 1,
+      "seconds": 12211.1423125,
+      "seed": 115102,
+      "stats": {
+        "all_groups": 14580,
+        "capacity": 2241,
+        "eligible": 2572,
+        "new_groups": 2241,
+        "prior_group": 59399,
+        "prior_segment": 0,
+        "prior_text": 14,
+        "qualified": 61973,
+        "rows": 73410,
+        "unique_text": 2572,
+        "verified": 6
+      },
+      "duration": [
+        1.68,
+        4.776,
+        5.868,
+        7.104,
+        13.104
+      ],
+      "under5": 617,
+      "atleast10": 24,
+      "units": 20606
+    }
+  },
+  "near_train": {
+    "extended": {
+      "en": {
+        "exact": 0,
+        "half": 397,
+        "n": 2048,
+        "near": 37,
+        "rows": 200724,
+        "three_fourths": 76
+      },
+      "tw": {
+        "exact": 0,
+        "half": 1,
+        "n": 2048,
+        "near": 0,
+        "rows": 34983,
+        "three_fourths": 1
+      }
+    },
+    "original": {
+      "en": {
+        "exact": 0,
+        "half": 373,
+        "n": 2048,
+        "near": 24,
+        "rows": 159764,
+        "three_fourths": 67
+      },
+      "tw": {
+        "exact": 0,
+        "half": 1,
+        "n": 2048,
+        "near": 0,
+        "rows": 34970,
+        "three_fourths": 1
+      }
+    }
+  },
+  "download_bytes": 14900375937,
+  "retained": 4096,
+  "model_usage": "none",
+  "selection_allowed": false,
+  "calendar": {
+    "dates": 131,
+    "day_max": 51,
+    "day_median": 12,
+    "day_min": 1,
+    "effective_if_clustered": 78.27,
+    "missing": 0,
+    "past_dates_visible": 94,
+    "past_urls_visible": 451,
+    "selected_urls": 1987,
+    "selected_urls_with_several_dates": 0,
+    "shared_dates_at_least": 64,
+    "shared_rows_at_least": 1156,
+    "source_urls": 5918,
+    "study": 115,
+    "urls_with_several_dates": 0
+  },
+  "by_prior": {
+    "ambiguous": 0,
+    "duplicates": 446,
+    "results": {
+      "all": {
+        "common": 116,
+        "days": 185,
+        "overlap": 1975,
+        "rows": 14764
+      },
+      "eligible": {
+        "common": 115,
+        "days": 184,
+        "overlap": 1957,
+        "rows": 11154
+      },
+      "first": {
+        "common": 46,
+        "days": 64,
+        "overlap": 775,
+        "rows": 2986
+      }
+    }
+  }
+}

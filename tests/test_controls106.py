@@ -67,6 +67,36 @@ class InputGradientChecks(unittest.TestCase):
                 self.assertFalse(rows[0]["matches"]["master"])
                 self.assertNotEqual(*rows[-1]["loss"])
 
+    def test_replay_identity_and_controls(self):
+        rows = load("replay106")
+        self.assertEqual([(r["seed"], r["arm"]) for r in rows],
+                         [(i, a) for i in [101091, 101093] for a in ["ref", "run"]])
+        for r in rows:
+            self.assertEqual((r["steps"], r["recorded_steps"]), (3072, 13))
+            self.assertEqual(r["clipped"], r["steps"])
+            self.assertGreater(r["wall_to_end_step"], 0)
+            self.assertGreater(r["peak_mib"], 0)
+            values = r["quantiles"]
+            self.assertEqual(sorted(values), values)
+            self.assertEqual(len(values), 6)
+            self.assertGreater(values[0], 1)
+        for r in rows[::2]:
+            self.assertTrue(r["same_archive_digest"])
+            self.assertEqual(r["identical"], {"ema96.npz": 44166336,
+                                               "frontend.npz": 943104,
+                                               "layers.npz": 44166240})
+
+    def test_upper_tail_and_step_ratios(self):
+        rows = load("replay106")
+        for ref, run in zip(rows[::2], rows[1::2]):
+            self.assertEqual(ref["seed"], run["seed"])
+            self.assertGreater(run["median_ratio"], 0)
+            self.assertLess(run["median_ratio"], 1)
+            for i in (1, 2, 3, 4, 5):
+                self.assertLess(run["quantiles"][i], ref["quantiles"][i])
+            self.assertLess(run["quantiles"][2], 10)
+            self.assertGreater(ref["quantiles"][2], 500)
+
 
 if __name__ == "__main__":
     unittest.main()

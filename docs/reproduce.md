@@ -34,6 +34,10 @@ python -B tools/paired_counts.py ../local_aligned_counts.csv --strict-dev
 
 已在授權環境用第 143 號覆核全部 29 組比較。各自按 563 段配對後，勝、平、負次數、加權差與區間端點均與[已發布表格](../results/paired.csv)一致，精度到小數第六位。多種條件共用錄音，不能把它們視為新的獨立樣本。公開表只能重算彙總值，缺少逐段對應時無法獨立重建信賴區間。
 
+## 第二路門檻
+
+`python -B tools/second_pass.py` 依語言拆開雙起點的改善並推估時間。加上私有逐段 CSV 與 `--threshold`，可評估一個已凍結的門檻。[欄位與判準](second-pass.md)
+
 ## 檢查兩個訓練假設
 
 執行上方第一行即可驗算[全部 GPU 計數](../results/gpu_counts.csv)和[固定步距檢查](review.md)。程式先按資料組確認字、詞分母，再驗證三組錯誤率與加權結果。`saturation` 欄位由[逐投影統計](../results/saturation.csv)重算。`pass_R` 與 `pass_G` 為分別達到門檻的投影個數，最終條件取各自中位數。`train_recalibration` 只供判讀，程式本身不會啟動訓練。

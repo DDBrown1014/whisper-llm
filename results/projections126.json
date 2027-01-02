@@ -1,0 +1,84 @@
+{
+  "study": "126By",
+  "protocol": 8305155649,
+  "initial": [
+    [
+      {
+        "index": 49,
+        "name": "model.decoder.layers.1.self_attn.out_proj",
+        "energy": 0.6639051377406776
+      },
+      {
+        "index": 43,
+        "name": "model.decoder.layers.0.encoder_attn.out_proj",
+        "energy": 0.08385560692348833
+      }
+    ],
+    [
+      {
+        "index": 49,
+        "name": "model.decoder.layers.1.self_attn.out_proj",
+        "energy": 0.6804331345250798
+      },
+      {
+        "index": 43,
+        "name": "model.decoder.layers.0.encoder_attn.out_proj",
+        "energy": 0.08560795229204872
+      }
+    ]
+  ],
+  "reverse": [
+    [
+      {
+        "index": 49,
+        "name": "model.decoder.layers.1.self_attn.out_proj",
+        "energy": 0.6594367409328471
+      },
+      {
+        "index": 43,
+        "name": "model.decoder.layers.0.encoder_attn.out_proj",
+        "energy": 0.0690802349921231
+      }
+    ],
+    [
+      {
+        "index": 49,
+        "name": "model.decoder.layers.1.self_attn.out_proj",
+        "energy": 0.6829778906124409
+      },
+      {
+        "index": 43,
+        "name": "model.decoder.layers.0.encoder_attn.out_proj",
+        "energy": 0.06967895891134122
+      }
+    ]
+  ],
+  "first_expected": [
+    [
+      -0.001016602972471604,
+      -0.002033205944943208,
+      -0.004066411889886416
+    ],
+    [
+      -0.0009520713852091328,
+      -0.0019041427704182656,
+      -0.003808285540836531
+    ]
+  ],
+  "reverse_expected": [
+    [
+      -0.001072942307581683,
+      -0.002145884615163366,
+      -0.004291769230326732
+    ],
+    [
+      -0.0009988061049323,
+      -0.0019976122098646,
+      -0.0039952244197292
+    ]
+  ],
+  "repeat_identical": true,
+  "previous_seconds": 1371.69,
+  "elapsed": 288.37,
+  "peak": 4575
+}

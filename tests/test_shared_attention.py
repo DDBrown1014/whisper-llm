@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 
-from tools.shared_attention import SOURCES, decision, evaluate
+from tools.shared_attention import SOURCES, concentration, decision, evaluate
 
 
 class SharedReplay(unittest.TestCase):
@@ -10,6 +10,34 @@ class SharedReplay(unittest.TestCase):
         for a in self.x.values():
             a[:, :, 0] = 10
         self.h = np.zeros((6, 5), int)
+
+    def test_omitting_one_condition_is_joint(self):
+        for a in self.x.values():
+            a[0, 0, 3] += 1
+            a[0, 1, 3] -= 1
+            a[1, 3, 3] += 1
+        r = evaluate(self.x, draws=227, sensitivity=True)
+        c = r["sensitivity"]["shared_en"]
+        np.testing.assert_allclose(c["ci95_pp"], [0., 0.], atol=1e-12)
+        self.assertAlmostEqual(c["without_difficult_pp"], 0.)
+        self.assertAlmostEqual(c["difficult_share"], 1.)
+        self.assertAlmostEqual(c["cell_share"], .25)
+        self.assertIsNone(r["sensitivity"]["dual_en"]["cell_share"])
+        r.pop("sensitivity")
+        self.assertEqual(r, evaluate(self.x, draws=227))
+
+    def test_arbitrary_tie_at_cut(self):
+        c = concentration([-11, 10, -10, -10, 1, -2], 3)
+        self.assertEqual(c["top_net_bounds"], [-31, -11])
+        self.assertEqual(c["at_least_ten"], [3, 1])
+        self.assertEqual(c["top_net"], -11)
+        self.assertEqual(c["top_mass"], 31)
+        self.assertEqual(c["mass"], 44)
+        self.assertEqual(c["improvement"] - c["regression"], -c["net"])
+        self.assertIsNone(concentration([0, 0], 1)["top_mass_share"])
+        self.assertIsNone(concentration([9, -9], 2)["top_net_share"])
+        with self.assertRaises(ValueError):
+            concentration([-1, 1], 3)
 
     def test_joint_draws_and_six_copies(self):
         for a in self.x.values():

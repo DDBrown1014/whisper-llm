@@ -1,0 +1,90 @@
+{
+  "shared_en": {
+    "without_difficult_pp": -0.27563253898205387,
+    "ci95_pp": [
+      -0.5464011759464201,
+      -0.016818535690850515
+    ],
+    "leave_one_out_pp": [
+      -0.42195446139620857,
+      -0.42362512083385795,
+      -0.479673643508594,
+      -0.27563253898205387,
+      -0.49898604631614274,
+      -0.4762272517126881
+    ],
+    "difficult_share": 0.46501952706767563,
+    "cell_share": 0.4020026715883719,
+    "cell_pp": -0.17259978425026967,
+    "difficult_fleurs": {
+      "n": 149,
+      "top": 10,
+      "net": -128,
+      "mass": 242,
+      "top_net": -72,
+      "top_mass": 72,
+      "top_net_share": 0.5625,
+      "top_mass_share": 0.2975206611570248,
+      "tie_count": 7,
+      "tie_selected": 5,
+      "threshold": 5,
+      "top_net_bounds": [
+        -72,
+        -62
+      ],
+      "at_least_ten": [
+        2,
+        0
+      ],
+      "improvement": 185,
+      "regression": 57,
+      "wins": 63,
+      "losses": 33,
+      "ties": 53
+    }
+  },
+  "dual_en": {
+    "without_difficult_pp": -0.28353927625772285,
+    "ci95_pp": [
+      -0.5454425464101904,
+      -0.02882073340863127
+    ],
+    "leave_one_out_pp": [
+      -0.485061257512713,
+      -0.46317719497331,
+      -0.5378998024629084,
+      -0.28353927625772285,
+      -0.5036565376371194,
+      -0.45171899298112805
+    ],
+    "difficult_share": 0.4797545775717051,
+    "cell_share": 0.3978426732344004,
+    "cell_pp": -0.1806903991370011,
+    "difficult_fleurs": {
+      "n": 149,
+      "top": 10,
+      "net": -134,
+      "mass": 254,
+      "top_net": -59,
+      "top_mass": 69,
+      "top_net_share": 0.44029850746268656,
+      "top_mass_share": 0.27165354330708663,
+      "tie_count": 6,
+      "tie_selected": 2,
+      "threshold": 5,
+      "top_net_bounds": [
+        -69,
+        -49
+      ],
+      "at_least_ten": [
+        1,
+        0
+      ],
+      "improvement": 194,
+      "regression": 60,
+      "wins": 67,
+      "losses": 33,
+      "ties": 49
+    }
+  }
+}

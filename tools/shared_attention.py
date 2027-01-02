@@ -14,7 +14,7 @@ PAIRS = ((2, 0), (2, 1), (1, 0), (4, 0), (4, 3))
 WEIGHTS = np.array([.5, .25, .25])
 
 
-def evaluate(blocks, *, seed=127041, draws=8000, strict=False):
+def evaluate(blocks, *, seed=127041, draws=8000, strict=False, sensitivity=False):
     if set(blocks) != set(SOURCES) or type(draws) is not int or draws < 2:
         raise ValueError("three sources and at least two draws are required")
     data = []
@@ -58,10 +58,62 @@ def evaluate(blocks, *, seed=127041, draws=8000, strict=False):
                                  wins=(d < 0).sum(0).tolist(),
                                  ties=(d == 0).sum(0).tolist(),
                                  losses=(d > 0).sum(0).tolist())
-    return dict(sources=[*SOURCES, "weighted"], conditions=[*CONDITIONS, "mean"],
+    result = dict(sources=[*SOURCES, "weighted"], conditions=[*CONDITIONS, "mean"],
                 strategies=list(STRATEGIES), seed=seed, draws=draws, rows=[len(a) for a in data],
                 denominators=totals[:, 0, 0].tolist(), edits=totals[:, :, 1:].tolist(),
                 pct=scores.tolist(), comparisons=comparisons)
+
+    if sensitivity:
+        result["sensitivity"] = _sensitivity(data, samples, scores)
+    return result
+
+
+def concentration(delta, top=10):
+    """Signed delta = candidate edits minus original. Stable ties use recording order."""
+    a = np.asarray(delta)
+    if a.ndim != 1 or a.dtype.kind != "i" or type(top) is not int or not 0 < top <= len(a):
+        raise ValueError("expected signed per-recording edit deltas and a valid top count")
+    if np.any(a > 10**7) or np.any(a < -10**7):
+        raise ValueError("deltas outside supported range")
+    a = a.astype(np.int64)
+    ix = np.argsort(-np.abs(a), kind="stable")[:top]
+    cut = abs(a[ix[-1]])
+    ties = np.sort(a[np.abs(a) == cut])
+    beyond = a[np.abs(a) > cut]
+    need = top - len(beyond)
+    net = int(a.sum())
+    mass = int(np.abs(a).sum())
+    z = int(a[ix].sum())
+    change = int(np.abs(a[ix]).sum())
+    return dict(n=len(a), top=top, net=net, mass=mass, top_net=z, top_mass=change,
+                top_net_share=z/net if net else None, top_mass_share=change/mass if mass else None,
+                tie_count=len(ties), tie_selected=need, threshold=int(cut),
+                top_net_bounds=[int(beyond.sum()+ties[:need].sum()), int(beyond.sum()+ties[-need:].sum())],
+                at_least_ten=[int((a <= -10).sum()), int((a >= 10).sum())],
+                improvement=int(-a[a < 0].sum()), regression=int(a[a > 0].sum()),
+                wins=int((a < 0).sum()), losses=int((a > 0).sum()), ties=int((a == 0).sum()))
+
+
+def _sensitivity(data, samples, scores):
+    """Post hoc only. Use exactly the original draws across all five retained conditions."""
+    omitted = CONDITIONS.index("difficult")
+    keep = [i for i in range(6) if i != omitted]
+    res = {}
+    for col in (2, 1):
+        name = STRATEGIES[col]
+        point = (scores[-1, :6, col] - scores[-1, :6, 0])
+        boot = (samples[-1, :, :6, col] - samples[-1, :, :6, 0])
+        x = data[SOURCES.index("fleurs")][:, omitted]
+        d = x[:, 1 + col] - x[:, 1]
+        effect = float(point.mean())
+        cell = float(d.sum() * 100. / x[:, 0].sum() * WEIGHTS[1] / 6.)
+        res[name] = dict(without_difficult_pp=float(point[keep].mean()),
+                         ci95_pp=np.quantile(boot[:, keep].mean(1), [.025,.975], method="linear").tolist(),
+                         leave_one_out_pp=((point.sum()-point) / 5.).tolist(),
+                         difficult_share=float(point[omitted]/6./effect) if effect else None,
+                         cell_share=cell/effect if effect else None, cell_pp=cell,
+                         difficult_fleurs=concentration(d, min(len(d), 10)))
+    return res
 
 
 def decision(report, caps, route_matched, time_pass):

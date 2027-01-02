@@ -39,3 +39,39 @@ class FrontEnd(unittest.TestCase):
             and t["delta"][0]<=.002 and t["wrong"][1]<=t["wrong"][0])
         self.assertEqual(ok,r["passed"])
         self.assertFalse(ok)
+
+    def test_phase_repeats_both_controls(self):
+        root=Path(__file__).resolve().parents[1]/'results'
+        a,b=[json.loads((root/f"{name}131.json").read_text('utf8')) for name in ('power','phase')]
+        self.assertEqual(b['modes'],['raw','smoothed','right'])
+        self.assertIsNone(b['passed'])
+        for lang,v in b['groups'].items():
+            for j,key in enumerate(('smoothed','right')):
+                obs=v['effect'][key]
+                for model in ('q','f'):
+                    old=a['groups'][lang][model]
+                    self.assertEqual(old['wrong'], v[model]['wrong'][:2])
+                    for field in ('segment_ce','token_ce'):
+                        np.testing.assert_allclose(old[field],v[model][field][:2],rtol=0,atol=1e-5)
+                    means=v[model]['segment_ce']
+                    self.assertAlmostEqual(obs['avg_'+model][0],means[j+1]-means[0])
+                    self.assertGreaterEqual(obs['mad_'+model][0],abs(obs['avg_'+model][0]))
+                self.assertAlmostEqual(obs['mad_q_minus_f'][0],obs['mad_q'][0]-obs['mad_f'][0])
+                for value,lo,hi in obs.values():
+                    self.assertTrue(np.isfinite([value,lo,hi]).all())
+                    self.assertLessEqual(lo,hi)
+
+    def test_phase_moments(self):
+        root=Path(__file__).resolve().parents[1]/'results'
+        a=json.loads((root/'phase131.json').read_text('utf8'))
+        for v in a['groups'].values():
+            f=v['features']
+            self.assertEqual(f['whole']['raw']['cells'], v['segments']*3000*80)
+            self.assertGreater(f['whole']['raw']['cells'],f['audio']['raw']['cells'])
+            for scope in ('whole','audio'):
+                self.assertEqual(f[scope]['raw']['rms'],0)
+                for z in f[scope].values():
+                    self.assertEqual(z['cells'],f[scope]['raw']['cells'])
+                    self.assertEqual(z['cells']-z['edges'],v['segments']*80)
+                    self.assertTrue(0<=z['floor']<=1)
+                    self.assertGreaterEqual(z['rms'],abs(z['mean']))

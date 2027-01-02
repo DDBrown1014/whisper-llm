@@ -1,0 +1,832 @@
+{
+  "study": "134B",
+  "protocol": 8308318595,
+  "seconds": 0.313,
+  "routes": {
+    "typed": {
+      "groups": {
+        "tw": {
+          "support": {
+            "n": 48,
+            "baseline": 44,
+            "strict": 30,
+            "explicit_only": 42,
+            "held_name": 11,
+            "held_uncertain": 1,
+            "held_absent": 2,
+            "unchanged_card": 20,
+            "confirmed": 10,
+            "difference_pp": -29.166666666666668,
+            "interval_pp": [
+              -52.083333333333336,
+              -8.333333333333334
+            ]
+          },
+          "close": {
+            "n": 48,
+            "baseline": 11,
+            "strict": 7,
+            "explicit_only": 10,
+            "held_name": 0,
+            "held_uncertain": 3,
+            "held_absent": 1,
+            "unchanged_card": 7,
+            "confirmed": 0,
+            "difference_pp": -8.333333333333334,
+            "interval_pp": [
+              -18.75,
+              0
+            ]
+          },
+          "neighbor": {
+            "n": 12,
+            "baseline": 3,
+            "strict": 1,
+            "explicit_only": 3,
+            "held_name": 2,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 1,
+            "confirmed": 0
+          },
+          "unrelated": {
+            "n": 12,
+            "baseline": 1,
+            "strict": 0,
+            "explicit_only": 1,
+            "held_name": 1,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "missing": {
+            "n": 72,
+            "baseline": 15,
+            "strict": 8,
+            "explicit_only": 14,
+            "held_name": 3,
+            "held_uncertain": 3,
+            "held_absent": 1,
+            "unchanged_card": 8,
+            "confirmed": 0
+          },
+          "six_support": {
+            "n": 24,
+            "baseline": 24,
+            "strict": 10,
+            "explicit_only": 22,
+            "held_name": 11,
+            "held_uncertain": 1,
+            "held_absent": 2,
+            "unchanged_card": 0,
+            "confirmed": 10
+          },
+          "six_close": {
+            "n": 24,
+            "baseline": 4,
+            "strict": 0,
+            "explicit_only": 3,
+            "held_name": 0,
+            "held_uncertain": 3,
+            "held_absent": 1,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "at_four_percent": false
+        },
+        "en": {
+          "support": {
+            "n": 48,
+            "baseline": 42,
+            "strict": 30,
+            "explicit_only": 42,
+            "held_name": 10,
+            "held_uncertain": 2,
+            "held_absent": 0,
+            "unchanged_card": 22,
+            "confirmed": 8,
+            "difference_pp": -25,
+            "interval_pp": [
+              -43.75,
+              -8.333333333333334
+            ]
+          },
+          "close": {
+            "n": 48,
+            "baseline": 9,
+            "strict": 5,
+            "explicit_only": 8,
+            "held_name": 3,
+            "held_uncertain": 0,
+            "held_absent": 1,
+            "unchanged_card": 5,
+            "confirmed": 0,
+            "difference_pp": -8.333333333333334,
+            "interval_pp": [
+              -20.833333333333332,
+              0
+            ]
+          },
+          "neighbor": {
+            "n": 12,
+            "baseline": 3,
+            "strict": 3,
+            "explicit_only": 3,
+            "held_name": 0,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 3,
+            "confirmed": 0
+          },
+          "unrelated": {
+            "n": 12,
+            "baseline": 0,
+            "strict": 0,
+            "explicit_only": 0,
+            "held_name": 0,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "missing": {
+            "n": 72,
+            "baseline": 12,
+            "strict": 8,
+            "explicit_only": 11,
+            "held_name": 3,
+            "held_uncertain": 0,
+            "held_absent": 1,
+            "unchanged_card": 8,
+            "confirmed": 0
+          },
+          "six_support": {
+            "n": 24,
+            "baseline": 20,
+            "strict": 8,
+            "explicit_only": 20,
+            "held_name": 10,
+            "held_uncertain": 2,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 8
+          },
+          "six_close": {
+            "n": 24,
+            "baseline": 4,
+            "strict": 0,
+            "explicit_only": 3,
+            "held_name": 3,
+            "held_uncertain": 0,
+            "held_absent": 1,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "at_four_percent": false
+        },
+        "all": {
+          "support": {
+            "n": 96,
+            "baseline": 86,
+            "strict": 60,
+            "explicit_only": 84,
+            "held_name": 21,
+            "held_uncertain": 3,
+            "held_absent": 2,
+            "unchanged_card": 42,
+            "confirmed": 18,
+            "difference_pp": -27.083333333333332,
+            "interval_pp": [
+              -47.916666666666664,
+              -8.333333333333334
+            ]
+          },
+          "close": {
+            "n": 96,
+            "baseline": 20,
+            "strict": 12,
+            "explicit_only": 18,
+            "held_name": 3,
+            "held_uncertain": 3,
+            "held_absent": 2,
+            "unchanged_card": 12,
+            "confirmed": 0,
+            "difference_pp": -8.333333333333334,
+            "interval_pp": [
+              -16.666666666666668,
+              -1.0416666666666667
+            ]
+          },
+          "neighbor": {
+            "n": 24,
+            "baseline": 6,
+            "strict": 4,
+            "explicit_only": 6,
+            "held_name": 2,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 4,
+            "confirmed": 0
+          },
+          "unrelated": {
+            "n": 24,
+            "baseline": 1,
+            "strict": 0,
+            "explicit_only": 1,
+            "held_name": 1,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "missing": {
+            "n": 144,
+            "baseline": 27,
+            "strict": 16,
+            "explicit_only": 25,
+            "held_name": 6,
+            "held_uncertain": 3,
+            "held_absent": 2,
+            "unchanged_card": 16,
+            "confirmed": 0
+          },
+          "six_support": {
+            "n": 48,
+            "baseline": 44,
+            "strict": 18,
+            "explicit_only": 42,
+            "held_name": 21,
+            "held_uncertain": 3,
+            "held_absent": 2,
+            "unchanged_card": 0,
+            "confirmed": 18
+          },
+          "six_close": {
+            "n": 48,
+            "baseline": 8,
+            "strict": 0,
+            "explicit_only": 6,
+            "held_name": 3,
+            "held_uncertain": 3,
+            "held_absent": 2,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "at_four_percent": false
+        }
+      },
+      "passed": false
+    },
+    "single": {
+      "groups": {
+        "tw": {
+          "support": {
+            "n": 48,
+            "baseline": 35,
+            "strict": 17,
+            "explicit_only": 35,
+            "held_name": 17,
+            "held_uncertain": 1,
+            "held_absent": 0,
+            "unchanged_card": 16,
+            "confirmed": 1,
+            "difference_pp": -37.5,
+            "interval_pp": [
+              -60.416666666666664,
+              -16.666666666666668
+            ]
+          },
+          "close": {
+            "n": 48,
+            "baseline": 8,
+            "strict": 5,
+            "explicit_only": 8,
+            "held_name": 3,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 5,
+            "confirmed": 0,
+            "difference_pp": -6.25,
+            "interval_pp": [
+              -12.5,
+              0
+            ]
+          },
+          "neighbor": {
+            "n": 12,
+            "baseline": 2,
+            "strict": 1,
+            "explicit_only": 2,
+            "held_name": 1,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 1,
+            "confirmed": 0
+          },
+          "unrelated": {
+            "n": 12,
+            "baseline": 1,
+            "strict": 0,
+            "explicit_only": 1,
+            "held_name": 1,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "missing": {
+            "n": 72,
+            "baseline": 11,
+            "strict": 6,
+            "explicit_only": 11,
+            "held_name": 5,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 6,
+            "confirmed": 0
+          },
+          "six_support": {
+            "n": 24,
+            "baseline": 19,
+            "strict": 1,
+            "explicit_only": 19,
+            "held_name": 17,
+            "held_uncertain": 1,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 1
+          },
+          "six_close": {
+            "n": 24,
+            "baseline": 3,
+            "strict": 0,
+            "explicit_only": 3,
+            "held_name": 3,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "at_four_percent": false
+        },
+        "en": {
+          "support": {
+            "n": 48,
+            "baseline": 35,
+            "strict": 19,
+            "explicit_only": 35,
+            "held_name": 15,
+            "held_uncertain": 1,
+            "held_absent": 0,
+            "unchanged_card": 18,
+            "confirmed": 1,
+            "difference_pp": -33.333333333333336,
+            "interval_pp": [
+              -58.333333333333336,
+              -10.416666666666666
+            ]
+          },
+          "close": {
+            "n": 48,
+            "baseline": 6,
+            "strict": 4,
+            "explicit_only": 6,
+            "held_name": 2,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 4,
+            "confirmed": 0,
+            "difference_pp": -4.166666666666667,
+            "interval_pp": [
+              -12.5,
+              0
+            ]
+          },
+          "neighbor": {
+            "n": 12,
+            "baseline": 5,
+            "strict": 2,
+            "explicit_only": 5,
+            "held_name": 3,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 2,
+            "confirmed": 0
+          },
+          "unrelated": {
+            "n": 12,
+            "baseline": 0,
+            "strict": 0,
+            "explicit_only": 0,
+            "held_name": 0,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "missing": {
+            "n": 72,
+            "baseline": 11,
+            "strict": 6,
+            "explicit_only": 11,
+            "held_name": 5,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 6,
+            "confirmed": 0
+          },
+          "six_support": {
+            "n": 24,
+            "baseline": 17,
+            "strict": 1,
+            "explicit_only": 17,
+            "held_name": 15,
+            "held_uncertain": 1,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 1
+          },
+          "six_close": {
+            "n": 24,
+            "baseline": 2,
+            "strict": 0,
+            "explicit_only": 2,
+            "held_name": 2,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "at_four_percent": false
+        },
+        "all": {
+          "support": {
+            "n": 96,
+            "baseline": 70,
+            "strict": 36,
+            "explicit_only": 70,
+            "held_name": 32,
+            "held_uncertain": 2,
+            "held_absent": 0,
+            "unchanged_card": 34,
+            "confirmed": 2,
+            "difference_pp": -35.416666666666664,
+            "interval_pp": [
+              -58.333333333333336,
+              -14.583333333333334
+            ]
+          },
+          "close": {
+            "n": 96,
+            "baseline": 14,
+            "strict": 9,
+            "explicit_only": 14,
+            "held_name": 5,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 9,
+            "confirmed": 0,
+            "difference_pp": -5.208333333333333,
+            "interval_pp": [
+              -12.5,
+              0
+            ]
+          },
+          "neighbor": {
+            "n": 24,
+            "baseline": 7,
+            "strict": 3,
+            "explicit_only": 7,
+            "held_name": 4,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 3,
+            "confirmed": 0
+          },
+          "unrelated": {
+            "n": 24,
+            "baseline": 1,
+            "strict": 0,
+            "explicit_only": 1,
+            "held_name": 1,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "missing": {
+            "n": 144,
+            "baseline": 22,
+            "strict": 12,
+            "explicit_only": 22,
+            "held_name": 10,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 12,
+            "confirmed": 0
+          },
+          "six_support": {
+            "n": 48,
+            "baseline": 36,
+            "strict": 2,
+            "explicit_only": 36,
+            "held_name": 32,
+            "held_uncertain": 2,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 2
+          },
+          "six_close": {
+            "n": 48,
+            "baseline": 5,
+            "strict": 0,
+            "explicit_only": 5,
+            "held_name": 5,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "at_four_percent": false
+        }
+      },
+      "passed": false
+    },
+    "shared": {
+      "groups": {
+        "tw": {
+          "support": {
+            "n": 48,
+            "baseline": 35,
+            "strict": 17,
+            "explicit_only": 35,
+            "held_name": 17,
+            "held_uncertain": 1,
+            "held_absent": 0,
+            "unchanged_card": 16,
+            "confirmed": 1,
+            "difference_pp": -37.5,
+            "interval_pp": [
+              -60.416666666666664,
+              -16.666666666666668
+            ]
+          },
+          "close": {
+            "n": 48,
+            "baseline": 8,
+            "strict": 5,
+            "explicit_only": 8,
+            "held_name": 3,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 5,
+            "confirmed": 0,
+            "difference_pp": -6.25,
+            "interval_pp": [
+              -12.5,
+              0
+            ]
+          },
+          "neighbor": {
+            "n": 12,
+            "baseline": 2,
+            "strict": 1,
+            "explicit_only": 2,
+            "held_name": 1,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 1,
+            "confirmed": 0
+          },
+          "unrelated": {
+            "n": 12,
+            "baseline": 1,
+            "strict": 0,
+            "explicit_only": 1,
+            "held_name": 1,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "missing": {
+            "n": 72,
+            "baseline": 11,
+            "strict": 6,
+            "explicit_only": 11,
+            "held_name": 5,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 6,
+            "confirmed": 0
+          },
+          "six_support": {
+            "n": 24,
+            "baseline": 19,
+            "strict": 1,
+            "explicit_only": 19,
+            "held_name": 17,
+            "held_uncertain": 1,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 1
+          },
+          "six_close": {
+            "n": 24,
+            "baseline": 3,
+            "strict": 0,
+            "explicit_only": 3,
+            "held_name": 3,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "at_four_percent": false
+        },
+        "en": {
+          "support": {
+            "n": 48,
+            "baseline": 38,
+            "strict": 20,
+            "explicit_only": 38,
+            "held_name": 17,
+            "held_uncertain": 1,
+            "held_absent": 0,
+            "unchanged_card": 19,
+            "confirmed": 1,
+            "difference_pp": -37.5,
+            "interval_pp": [
+              -62.5,
+              -14.583333333333334
+            ]
+          },
+          "close": {
+            "n": 48,
+            "baseline": 8,
+            "strict": 5,
+            "explicit_only": 8,
+            "held_name": 3,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 5,
+            "confirmed": 0,
+            "difference_pp": -6.25,
+            "interval_pp": [
+              -14.583333333333334,
+              0
+            ]
+          },
+          "neighbor": {
+            "n": 12,
+            "baseline": 4,
+            "strict": 2,
+            "explicit_only": 4,
+            "held_name": 2,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 2,
+            "confirmed": 0
+          },
+          "unrelated": {
+            "n": 12,
+            "baseline": 0,
+            "strict": 0,
+            "explicit_only": 0,
+            "held_name": 0,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "missing": {
+            "n": 72,
+            "baseline": 12,
+            "strict": 7,
+            "explicit_only": 12,
+            "held_name": 5,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 7,
+            "confirmed": 0
+          },
+          "six_support": {
+            "n": 24,
+            "baseline": 19,
+            "strict": 1,
+            "explicit_only": 19,
+            "held_name": 17,
+            "held_uncertain": 1,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 1
+          },
+          "six_close": {
+            "n": 24,
+            "baseline": 3,
+            "strict": 0,
+            "explicit_only": 3,
+            "held_name": 3,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "at_four_percent": false
+        },
+        "all": {
+          "support": {
+            "n": 96,
+            "baseline": 73,
+            "strict": 37,
+            "explicit_only": 73,
+            "held_name": 34,
+            "held_uncertain": 2,
+            "held_absent": 0,
+            "unchanged_card": 35,
+            "confirmed": 2,
+            "difference_pp": -37.5,
+            "interval_pp": [
+              -60.416666666666664,
+              -15.625
+            ]
+          },
+          "close": {
+            "n": 96,
+            "baseline": 16,
+            "strict": 10,
+            "explicit_only": 16,
+            "held_name": 6,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 10,
+            "confirmed": 0,
+            "difference_pp": -6.25,
+            "interval_pp": [
+              -12.5,
+              -1.0416666666666667
+            ]
+          },
+          "neighbor": {
+            "n": 24,
+            "baseline": 6,
+            "strict": 3,
+            "explicit_only": 6,
+            "held_name": 3,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 3,
+            "confirmed": 0
+          },
+          "unrelated": {
+            "n": 24,
+            "baseline": 1,
+            "strict": 0,
+            "explicit_only": 1,
+            "held_name": 1,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "missing": {
+            "n": 144,
+            "baseline": 23,
+            "strict": 13,
+            "explicit_only": 23,
+            "held_name": 10,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 13,
+            "confirmed": 0
+          },
+          "six_support": {
+            "n": 48,
+            "baseline": 38,
+            "strict": 2,
+            "explicit_only": 38,
+            "held_name": 34,
+            "held_uncertain": 2,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 2
+          },
+          "six_close": {
+            "n": 48,
+            "baseline": 6,
+            "strict": 0,
+            "explicit_only": 6,
+            "held_name": 6,
+            "held_uncertain": 0,
+            "held_absent": 0,
+            "unchanged_card": 0,
+            "confirmed": 0
+          },
+          "at_four_percent": false
+        }
+      },
+      "passed": false
+    }
+  }
+}

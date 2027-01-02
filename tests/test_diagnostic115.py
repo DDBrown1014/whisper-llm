@@ -71,3 +71,26 @@ class DiagnosticSampling(unittest.TestCase):
                     self.assertLessEqual(m[field], d["extended"][lang][field])
         self.assertEqual([d[key]["en"]["near"] for key in ("original", "extended")], [24, 37])
         self.assertEqual(d["extended"]["tw"]["near"], 0)
+
+    def test_surplus(self):
+        more = json.loads((ROOT / "remaining115.json").read_text(encoding="utf-8"))
+        for k, rec in more.items():
+            sample = DATA["sampling"][k]
+            self.assertEqual(rec["reproduced"], sample["count"])
+            self.assertEqual(rec["qualified"], sample["checked"]["ok"])
+            self.assertEqual(rec["remaining"], rec["kept"])
+            remaining = rec["kept"]
+            self.assertEqual(remaining["n"], rec["qualified"] - rec["reproduced"])
+            self.assertEqual(remaining["n"], rec["clear_from_selected"])
+            self.assertEqual(remaining["n"], remaining["units_by_audio_id"])
+            self.assertEqual(remaining["n"], remaining["normalized"])
+            self.assertEqual(sum(rec["clashes"].values()), 0)
+            self.assertEqual(remaining["novel_groups"], sample["groups_valid"] - sample["groups"])
+            self.assertLessEqual(remaining["novel_groups"], remaining["novel_group_rows"])
+            self.assertLessEqual(remaining["novel_group_rows"], remaining["n"])
+        tw, en = more["tw"]["kept"], more["en"]["kept"]
+        self.assertEqual([tw[k] for k in ("new_days", "missing_day", "novel_groups", "rows_other_day")], [0] * 4)
+        self.assertEqual([tw["n"], tw["groups"], tw["distinct_days"]], [4698, 1320, 125])
+        self.assertEqual([en["n"], en["groups"], en["novel_groups"], en["novel_group_rows"]], [524, 465, 193, 222])
+        self.assertEqual(en["groups"] - en["novel_groups"], 272)
+        self.assertEqual(en["n"] - en["novel_group_rows"], 302)

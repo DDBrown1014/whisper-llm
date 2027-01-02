@@ -1,0 +1,269 @@
+{
+  "study": "128A",
+  "protocol": [
+    8306112823,
+    8306216453
+  ],
+  "seed": 128031,
+  "groups": {
+    "cv": 24576,
+    "lib": 4096
+  },
+  "filtered": {
+    "pcm": 0,
+    "text": 0,
+    "empty": 0,
+    "align": 0
+  },
+  "trained": true,
+  "passed": false,
+  "baseline_reproduced": true,
+  "batch": 8,
+  "precision": "float32",
+  "frozen": true,
+  "length": 180,
+  "torch": "2.7.0",
+  "transformers": "4.27.0",
+  "ceiling": {
+    "n": 512,
+    "units": 5340,
+    "edits": [
+      821,
+      649,
+      657
+    ],
+    "pp_possible": 3.0711610486891385,
+    "change_possible": 471,
+    "numbers": 14,
+    "capped": 0,
+    "any_capped": 0,
+    "unalignable": 0,
+    "unfit_total": 0,
+    "empty": 0,
+    "empty_total": 0,
+    "unknown": 0,
+    "distinct": 1605,
+    "proceed": true
+  },
+  "frames": 9839357,
+  "unknown_train": 28,
+  "loss": [
+    2.3789162286557257,
+    0.7768504580682409,
+    0.7245924495094057,
+    0.699753600072914,
+    0.6838637490956379,
+    0.6721000209384199,
+    0.6621324456230339,
+    0.6542916102334857,
+    0.6486035632967416,
+    0.6451857917210353
+  ],
+  "steps": 5980,
+  "params": 70824,
+  "batch_train": 48,
+  "fit": [
+    {
+      "parts": [
+        [
+          821,
+          645,
+          52,
+          124
+        ],
+        [
+          821,
+          645,
+          52,
+          124
+        ]
+      ],
+      "tally": {
+        "changed": 0,
+        "different_beam": 0,
+        "unchanged": 512,
+        "same_edits_changed": 0,
+        "fix": 0,
+        "break_exact": 0,
+        "better_still_wrong": 0,
+        "worse_already_wrong": 0,
+        "empty1": 0,
+        "empty2": 0
+      },
+      "weight": 0
+    },
+    {
+      "parts": [
+        [
+          821,
+          645,
+          52,
+          124
+        ],
+        [
+          820,
+          644,
+          54,
+          122
+        ]
+      ],
+      "tally": {
+        "changed": 42,
+        "different_beam": 42,
+        "unchanged": 470,
+        "same_edits_changed": 15,
+        "fix": 3,
+        "break_exact": 1,
+        "better_still_wrong": 10,
+        "worse_already_wrong": 13,
+        "empty1": 0,
+        "empty2": 0
+      },
+      "weight": 0.03
+    },
+    {
+      "parts": [
+        [
+          821,
+          645,
+          52,
+          124
+        ],
+        [
+          827,
+          646,
+          59,
+          122
+        ]
+      ],
+      "tally": {
+        "changed": 104,
+        "different_beam": 104,
+        "unchanged": 408,
+        "same_edits_changed": 42,
+        "fix": 8,
+        "break_exact": 8,
+        "better_still_wrong": 20,
+        "worse_already_wrong": 26,
+        "empty1": 0,
+        "empty2": 0
+      },
+      "weight": 0.1
+    },
+    {
+      "parts": [
+        [
+          821,
+          645,
+          52,
+          124
+        ],
+        [
+          857,
+          675,
+          59,
+          123
+        ]
+      ],
+      "tally": {
+        "changed": 172,
+        "different_beam": 172,
+        "unchanged": 340,
+        "same_edits_changed": 68,
+        "fix": 12,
+        "break_exact": 25,
+        "better_still_wrong": 25,
+        "worse_already_wrong": 42,
+        "empty1": 0,
+        "empty2": 0
+      },
+      "weight": 0.3
+    }
+  ],
+  "chosen": 0.03,
+  "check_ceiling": {
+    "n": 2048,
+    "units": 21043,
+    "edits": [
+      3246,
+      2432,
+      2445
+    ],
+    "pp_possible": 3.806491469847455,
+    "change_possible": 1903,
+    "numbers": 33,
+    "capped": 0,
+    "any_capped": 0,
+    "unalignable": 0,
+    "unfit_total": 0,
+    "empty": 0,
+    "empty_total": 0,
+    "unknown": 9,
+    "distinct": 6463,
+    "proceed": true
+  },
+  "check": {
+    "parts": [
+      [
+        3246,
+        2590,
+        203,
+        453
+      ],
+      [
+        3190,
+        2557,
+        200,
+        433
+      ]
+    ],
+    "tally": {
+      "changed": 147,
+      "different_beam": 147,
+      "unchanged": 1901,
+      "same_edits_changed": 41,
+      "fix": 14,
+      "break_exact": 8,
+      "better_still_wrong": 55,
+      "worse_already_wrong": 29,
+      "empty1": 0,
+      "empty2": 0
+    },
+    "weight": 0.03,
+    "n": 2048,
+    "units": 21043,
+    "edits": [
+      3246,
+      3190,
+      2432
+    ],
+    "rates": [
+      15.42555719241553,
+      15.159435441714585,
+      11.557287459012498
+    ],
+    "delta_pp": -0.2661217507009457,
+    "ci95_pp": [
+      -0.4290878693459177,
+      -0.10896794343830628
+    ],
+    "draws": 8000,
+    "seed": 128041,
+    "chosen": 0.03,
+    "hit": [
+      0,
+      0
+    ],
+    "wins": 69,
+    "ties": 1942,
+    "losses": 37,
+    "exact": [
+      704,
+      710,
+      962
+    ],
+    "passed": false
+  },
+  "peak": 2850,
+  "elapsed": 673.327
+}

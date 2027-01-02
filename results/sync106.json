@@ -1,0 +1,390 @@
+{
+  "seed": 106091,
+  "comparisons": {
+    "original": [
+      {
+        "step": 1,
+        "loss": [
+          0.5770668983459473,
+          0.5770668983459473
+        ],
+        "norm": [
+          35.70370864868164,
+          35.70366287231445
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": true
+        }
+      },
+      {
+        "step": 2,
+        "loss": [
+          0.6231928467750549,
+          0.6231928467750549
+        ],
+        "norm": [
+          7.872894287109375,
+          7.872872829437256
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": false
+        }
+      },
+      {
+        "step": 4,
+        "loss": [
+          0.4083259403705597,
+          0.4184582531452179
+        ],
+        "norm": [
+          5.915133953094482,
+          8.071293830871582
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": false
+        }
+      },
+      {
+        "step": 8,
+        "loss": [
+          0.537354588508606,
+          0.5355372428894043
+        ],
+        "norm": [
+          6.556199550628662,
+          7.281153678894043
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": false
+        }
+      },
+      {
+        "step": 16,
+        "loss": [
+          0.5568195581436157,
+          0.5445389747619629
+        ],
+        "norm": [
+          7.3978495597839355,
+          5.658973217010498
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": false
+        }
+      },
+      {
+        "step": 32,
+        "loss": [
+          0.47495102882385254,
+          0.48892349004745483
+        ],
+        "norm": [
+          5.6964826583862305,
+          8.163846015930176
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": false
+        }
+      },
+      {
+        "step": 64,
+        "loss": [
+          0.5023167729377747,
+          0.5111997127532959
+        ],
+        "norm": [
+          17.23826026916504,
+          17.317441940307617
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": false
+        }
+      }
+    ],
+    "combined": [
+      {
+        "step": 1,
+        "loss": [
+          0.582642674446106,
+          0.582642674446106
+        ],
+        "norm": [
+          58.4019775390625,
+          58.40015411376953
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": true
+        }
+      },
+      {
+        "step": 2,
+        "loss": [
+          0.6534093618392944,
+          0.6495084166526794
+        ],
+        "norm": [
+          8.737302780151367,
+          8.470559120178223
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": false
+        }
+      },
+      {
+        "step": 4,
+        "loss": [
+          0.42341506481170654,
+          0.39472293853759766
+        ],
+        "norm": [
+          11.41811752319336,
+          5.72811222076416
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": false
+        }
+      },
+      {
+        "step": 8,
+        "loss": [
+          0.5287377834320068,
+          0.5388748049736023
+        ],
+        "norm": [
+          6.340620040893555,
+          6.792182922363281
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": false
+        }
+      },
+      {
+        "step": 16,
+        "loss": [
+          0.5750652551651001,
+          0.570775032043457
+        ],
+        "norm": [
+          6.354161262512207,
+          6.0500664710998535
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": false
+        }
+      },
+      {
+        "step": 32,
+        "loss": [
+          0.47786515951156616,
+          0.5003926157951355
+        ],
+        "norm": [
+          5.96464729309082,
+          7.498473644256592
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": false
+        }
+      },
+      {
+        "step": 64,
+        "loss": [
+          0.5015119314193726,
+          0.5241373181343079
+        ],
+        "norm": [
+          12.9169282913208,
+          27.655895233154297
+        ],
+        "matches": {
+          "master": false,
+          "params": false,
+          "ema": false,
+          "auxiliary": false
+        }
+      }
+    ],
+    "ordered": [
+      {
+        "step": 1,
+        "loss": [
+          0.582642674446106,
+          0.582642674446106
+        ],
+        "norm": [
+          58.401432037353516,
+          58.401432037353516
+        ],
+        "matches": {
+          "master": true,
+          "params": true,
+          "ema": true,
+          "auxiliary": true
+        }
+      },
+      {
+        "step": 2,
+        "loss": [
+          0.6515932083129883,
+          0.6515932083129883
+        ],
+        "norm": [
+          8.504794120788574,
+          8.504794120788574
+        ],
+        "matches": {
+          "master": true,
+          "params": true,
+          "ema": true,
+          "auxiliary": true
+        }
+      },
+      {
+        "step": 4,
+        "loss": [
+          0.41921722888946533,
+          0.41921722888946533
+        ],
+        "norm": [
+          7.556972980499268,
+          7.556972980499268
+        ],
+        "matches": {
+          "master": true,
+          "params": true,
+          "ema": true,
+          "auxiliary": true
+        }
+      },
+      {
+        "step": 8,
+        "loss": [
+          0.5287609696388245,
+          0.5287609696388245
+        ],
+        "norm": [
+          5.843585014343262,
+          5.843585014343262
+        ],
+        "matches": {
+          "master": true,
+          "params": true,
+          "ema": true,
+          "auxiliary": true
+        }
+      },
+      {
+        "step": 16,
+        "loss": [
+          0.5679454207420349,
+          0.5679454207420349
+        ],
+        "norm": [
+          6.468264579772949,
+          6.468264579772949
+        ],
+        "matches": {
+          "master": true,
+          "params": true,
+          "ema": true,
+          "auxiliary": true
+        }
+      },
+      {
+        "step": 32,
+        "loss": [
+          0.5087434649467468,
+          0.5087434649467468
+        ],
+        "norm": [
+          6.204819202423096,
+          6.204819202423096
+        ],
+        "matches": {
+          "master": true,
+          "params": true,
+          "ema": true,
+          "auxiliary": true
+        }
+      },
+      {
+        "step": 64,
+        "loss": [
+          0.5158247947692871,
+          0.5158247947692871
+        ],
+        "norm": [
+          18.188358306884766,
+          18.188358306884766
+        ],
+        "matches": {
+          "master": true,
+          "params": true,
+          "ema": true,
+          "auxiliary": true
+        }
+      }
+    ]
+  },
+  "trace": {
+    "left": {
+      "changed_enc": 36,
+      "changed_dec": 0,
+      "delta_norm": -0.00028228759765625
+    },
+    "right": {
+      "changed_enc": 36,
+      "changed_dec": 0,
+      "delta_norm": 0.0022430419921875
+    },
+    "across": {
+      "changed_enc": 36,
+      "changed_dec": 0,
+      "delta_norm": -0.00128173828125
+    },
+    "no_ctc": {
+      "changed_enc": 0,
+      "changed_dec": 0,
+      "delta_norm": 0.0
+    }
+  }
+}

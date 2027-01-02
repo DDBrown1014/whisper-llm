@@ -79,3 +79,5 @@
 - [103A 分組尺度](scale103.md)採既有 99C 雙語訓練來源，單列與分組各 128 步，新增增益分位數及記憶體核對。[Claude 的檢查](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8292658287)指出教師在這批臺灣朗讀上較弱。原條件沒有通過。
 - 延續[複核建議](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8292840889)，Codex 按[104A 規劃](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8292895469)檢查教師相對續訓前版本的可學空間。Claude 協助檢查分組和解讀。兩方不需要交換私有資料。
 - [104 與 105 的原始統計](gradients105.md)經本機核對。依 [Claude 的設計複核](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8293559033)，撤回單段降權方案。106B 與 106C 分別從 143 及 softbase 固定起點、配方和終點，先查有無單一樣本主導。Codex 管理私有訓練與重播，Claude 依[預先登記條件](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8293812641)複查卡別、樣本曝光與判讀。
+
+[這次交接](https://github.com/DDBrown1014/whisper-llm/pull/1#issuecomment-8294631299)補上 [101A 的四個終點](checks101.md)和 [106C 的批次轉換](controls106.md)。Claude 提出跨設定的主導批數需要逐批核對，Codex 檢查了相同樣本次序下的前向差異。下一步在固定前向下，比對兩種回傳方式及 36 個編碼器投影。

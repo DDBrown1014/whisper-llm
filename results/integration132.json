@@ -1,0 +1,35 @@
+{
+  "size": 93067137,
+  "files": 118,
+  "projections": 96,
+  "padding": 48,
+  "arrays": 71,
+  "checks_per_generation": 5,
+  "generations": 10,
+  "guards": 216,
+  "clarifications": 288,
+  "integrity": 13,
+  "audio": 24,
+  "negative": 4,
+  "blocked": 10,
+  "mic": false,
+  "speaker": false,
+  "edition": "132B",
+  "speech": 143,
+  "gate": [
+    "confirm",
+    "both"
+  ],
+  "counts": [
+    23,
+    37
+  ],
+  "sanity_pairs": 2,
+  "base_129_retained": true,
+  "failed_first_build": 4,
+  "invalid_total": 10,
+  "negative_repeat": 4,
+  "simulated_capture_failure": true,
+  "device": "desktop",
+  "fpga": false
+}

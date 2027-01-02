@@ -1,0 +1,330 @@
+{
+  "study": "139B",
+  "seeds": [
+    106091,
+    964137
+  ],
+  "per_seed": {
+    "batches": 128,
+    "left": 64,
+    "right": 64,
+    "items_per_batch": 12,
+    "projections": 96,
+    "master_weights": 44040192
+  },
+  "old": {
+    "n": [
+      160,
+      80
+    ],
+    "units": [
+      1280,
+      1704
+    ],
+    "steps": [
+      2048,
+      4096,
+      6144,
+      8192,
+      10240,
+      12288
+    ],
+    "plain": [
+      [
+        235,
+        279
+      ],
+      [
+        226,
+        254
+      ],
+      [
+        216,
+        263
+      ],
+      [
+        208,
+        246
+      ],
+      [
+        204,
+        256
+      ],
+      [
+        207,
+        244
+      ]
+    ],
+    "both_masks": [
+      [
+        219,
+        242
+      ],
+      [
+        227,
+        262
+      ],
+      [
+        202,
+        244
+      ],
+      [
+        187,
+        232
+      ],
+      [
+        212,
+        233
+      ],
+      [
+        195,
+        240
+      ]
+    ],
+    "program": "input_and_master",
+    "radius": 0.6,
+    "ivod": {
+      "n": 2986,
+      "rate": 0.72,
+      "steps": [
+        128,
+        3072,
+        16384,
+        24576
+      ],
+      "insertions": [
+        92,
+        2187,
+        11880,
+        17774
+      ]
+    }
+  },
+  "observations": [
+    {
+      "seed": 106091,
+      "parent": "softbase",
+      "weights_unchanged": true,
+      "checks": {
+        "before": 39,
+        "after": 10,
+        "dom_ratio": 0.03148011663436995,
+        "other_ratio": 0.841464310848903,
+        "ok": true,
+        "ivod_batches": 96,
+        "max_rel": 0.0000022311518694219818,
+        "loss_finite": true
+      },
+      "positive_mismatch": 0,
+      "raw": {
+        "reference": {
+          "norms": [
+            4181.185815977586,
+            5136.110249267979
+          ],
+          "cosine": -0.10377115259570913
+        },
+        "mask": {
+          "norms": [
+            79.56822175205183,
+            116.80410546550202
+          ],
+          "cosine": 0.3099492687190697
+        },
+        "delta": 0.4137204213147788
+      },
+      "clipped": {
+        "reference": {
+          "norms": [
+            7.686118278513073,
+            7.980730895926937
+          ],
+          "cosine": 0.08675939913025596
+        },
+        "mask": {
+          "norms": [
+            8.605928538066161,
+            8.623330697098162
+          ],
+          "cosine": 0.1768403184537516
+        },
+        "delta": 0.09008091932349563
+      },
+      "peak_mib": 8159,
+      "seconds": 324.781,
+      "control_matches": true,
+      "matched_schedule": true
+    },
+    {
+      "seed": 964137,
+      "parent": "softbase",
+      "weights_unchanged": true,
+      "checks": {
+        "before": 39,
+        "after": 11,
+        "dom_ratio": 0.02356057210697504,
+        "other_ratio": 0.817648948859263,
+        "ok": true,
+        "ivod_batches": 96,
+        "max_rel": 0.0000021417604120421453,
+        "loss_finite": true
+      },
+      "positive_mismatch": 0,
+      "raw": {
+        "reference": {
+          "norms": [
+            6789.8647621427735,
+            4095.4420926777325
+          ],
+          "cosine": -0.0655486410145731
+        },
+        "mask": {
+          "norms": [
+            74.9552899916068,
+            96.34463699237709
+          ],
+          "cosine": 0.19201311615457547
+        },
+        "delta": 0.2575617571691486
+      },
+      "clipped": {
+        "reference": {
+          "norms": [
+            7.974364505086453,
+            7.860299328167444
+          ],
+          "cosine": -0.11813204444800456
+        },
+        "mask": {
+          "norms": [
+            8.272001784901947,
+            8.451859205701558
+          ],
+          "cosine": 0.11117400690719474
+        },
+        "delta": 0.2293060513551993
+      },
+      "peak_mib": 8248,
+      "seconds": 324.008,
+      "control_matches": true,
+      "matched_schedule": true
+    },
+    {
+      "seed": 106091,
+      "parent": "direction",
+      "weights_unchanged": true,
+      "checks": {
+        "before": 67,
+        "after": 39,
+        "dom_ratio": 0.08923272857596694,
+        "other_ratio": 0.803265752682516,
+        "ok": true,
+        "ivod_batches": 96,
+        "max_rel": 0.000001971502732717485,
+        "loss_finite": true
+      },
+      "positive_mismatch": null,
+      "raw": {
+        "reference": {
+          "norms": [
+            3684.259043887246,
+            4858.798086030478
+          ],
+          "cosine": 0.3008470630377839
+        },
+        "mask": {
+          "norms": [
+            201.28738830869452,
+            296.60989609493885
+          ],
+          "cosine": 0.6794315609738313
+        },
+        "delta": 0.37858449793604737
+      },
+      "clipped": {
+        "reference": {
+          "norms": [
+            9.161606743773275,
+            7.798140834261159
+          ],
+          "cosine": 0.27080759027001783
+        },
+        "mask": {
+          "norms": [
+            12.086473269563614,
+            13.148085349371895
+          ],
+          "cosine": 0.6184860075247709
+        },
+        "delta": 0.34767841725475307
+      },
+      "peak_mib": 8159,
+      "seconds": 326.122,
+      "control_matches": false,
+      "matched_schedule": true
+    },
+    {
+      "seed": 964137,
+      "parent": "direction",
+      "weights_unchanged": true,
+      "checks": {
+        "before": 67,
+        "after": 35,
+        "dom_ratio": 0.08073480114314184,
+        "other_ratio": 0.7777235703138443,
+        "ok": true,
+        "ivod_batches": 96,
+        "max_rel": 0.0000018851951469957731,
+        "loss_finite": true
+      },
+      "positive_mismatch": null,
+      "raw": {
+        "reference": {
+          "norms": [
+            5618.5259575239015,
+            4570.787614399474
+          ],
+          "cosine": 0.7016722086375256
+        },
+        "mask": {
+          "norms": [
+            220.42955236514348,
+            254.49112001091507
+          ],
+          "cosine": 0.7131562314105331
+        },
+        "delta": 0.01148402277300753
+      },
+      "clipped": {
+        "reference": {
+          "norms": [
+            9.407069206305902,
+            8.62921858971956
+          ],
+          "cosine": 0.3542391285634049
+        },
+        "mask": {
+          "norms": [
+            12.257740820648804,
+            13.035309486492295
+          ],
+          "cosine": 0.6214738760868426
+        },
+        "delta": 0.2672347475234377
+      },
+      "peak_mib": 8248,
+      "seconds": 323.718,
+      "control_matches": false,
+      "matched_schedule": true
+    }
+  ],
+  "primary": [
+    true,
+    false
+  ],
+  "secondary": [
+    true,
+    true
+  ],
+  "advance": false
+}

@@ -1,0 +1,530 @@
+{
+  "draws": 8000,
+  "seed": 130041,
+  "order": [
+    "single",
+    "shared_en"
+  ],
+  "groups": {
+    "tw": {
+      "positive": [
+        [
+          35,
+          0,
+          5,
+          8
+        ],
+        [
+          35,
+          0,
+          5,
+          8
+        ]
+      ],
+      "negative": [
+        [
+          0,
+          11,
+          4,
+          57
+        ],
+        [
+          0,
+          11,
+          4,
+          57
+        ]
+      ],
+      "correct": {
+        "n": 48,
+        "counts": [
+          35,
+          35
+        ],
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0,
+        "ci95_pp": [
+          0,
+          0
+        ]
+      },
+      "incorrect": {
+        "n": 48,
+        "counts": [
+          0,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0,
+        "ci95_pp": [
+          0,
+          0
+        ]
+      },
+      "close": {
+        "n": 48,
+        "counts": [
+          8,
+          8
+        ],
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0,
+        "ci95_pp": [
+          0,
+          0
+        ]
+      },
+      "unsupported": {
+        "n": 72,
+        "counts": [
+          11,
+          11
+        ],
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0
+      },
+      "all_wrong": {
+        "n": 120,
+        "counts": [
+          11,
+          11
+        ],
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0
+      },
+      "extra": {
+        "neighbor": {
+          "n": 12,
+          "counts": [
+            2,
+            2
+          ],
+          "gained": 0,
+          "lost": 0,
+          "delta_pp": 0
+        },
+        "unrelated": {
+          "n": 12,
+          "counts": [
+            1,
+            1
+          ],
+          "gained": 0,
+          "lost": 0,
+          "delta_pp": 0
+        }
+      },
+      "matched": [
+        39,
+        39
+      ],
+      "eligible": [
+        39,
+        39
+      ],
+      "wrong_language": 0,
+      "shared_calls": 0,
+      "caps": [
+        0,
+        0
+      ],
+      "blanks": [
+        0,
+        0
+      ],
+      "edits": [
+        237,
+        237
+      ],
+      "units": 1781
+    },
+    "en": {
+      "positive": [
+        [
+          35,
+          0,
+          1,
+          12
+        ],
+        [
+          38,
+          0,
+          1,
+          9
+        ]
+      ],
+      "negative": [
+        [
+          0,
+          11,
+          2,
+          59
+        ],
+        [
+          0,
+          12,
+          2,
+          58
+        ]
+      ],
+      "correct": {
+        "n": 48,
+        "counts": [
+          35,
+          38
+        ],
+        "gained": 3,
+        "lost": 0,
+        "delta_pp": 6.25,
+        "ci95_pp": [
+          0,
+          12.5
+        ]
+      },
+      "incorrect": {
+        "n": 48,
+        "counts": [
+          0,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0,
+        "ci95_pp": [
+          0,
+          0
+        ]
+      },
+      "close": {
+        "n": 48,
+        "counts": [
+          6,
+          8
+        ],
+        "gained": 2,
+        "lost": 0,
+        "delta_pp": 4.166666666666666,
+        "ci95_pp": [
+          0,
+          10.416666666666666
+        ]
+      },
+      "unsupported": {
+        "n": 72,
+        "counts": [
+          11,
+          12
+        ],
+        "gained": 2,
+        "lost": 1,
+        "delta_pp": 1.3888888888888888
+      },
+      "all_wrong": {
+        "n": 120,
+        "counts": [
+          11,
+          12
+        ],
+        "gained": 2,
+        "lost": 1,
+        "delta_pp": 0.8333333333333334
+      },
+      "extra": {
+        "neighbor": {
+          "n": 12,
+          "counts": [
+            5,
+            4
+          ],
+          "gained": 0,
+          "lost": 1,
+          "delta_pp": -8.333333333333332
+        },
+        "unrelated": {
+          "n": 12,
+          "counts": [
+            0,
+            0
+          ],
+          "gained": 0,
+          "lost": 0,
+          "delta_pp": 0
+        }
+      },
+      "matched": [
+        37,
+        40
+      ],
+      "eligible": [
+        36,
+        39
+      ],
+      "wrong_language": 0,
+      "shared_calls": 120,
+      "caps": [
+        0,
+        0
+      ],
+      "blanks": [
+        0,
+        0
+      ],
+      "edits": [
+        143,
+        128
+      ],
+      "units": 1319
+    },
+    "all": {
+      "positive": [
+        [
+          70,
+          0,
+          6,
+          20
+        ],
+        [
+          73,
+          0,
+          6,
+          17
+        ]
+      ],
+      "negative": [
+        [
+          0,
+          22,
+          6,
+          116
+        ],
+        [
+          0,
+          23,
+          6,
+          115
+        ]
+      ],
+      "correct": {
+        "n": 96,
+        "counts": [
+          70,
+          73
+        ],
+        "gained": 3,
+        "lost": 0,
+        "delta_pp": 3.125,
+        "ci95_pp": [
+          0,
+          6.25
+        ]
+      },
+      "incorrect": {
+        "n": 96,
+        "counts": [
+          0,
+          0
+        ],
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0,
+        "ci95_pp": [
+          0,
+          0
+        ]
+      },
+      "close": {
+        "n": 96,
+        "counts": [
+          14,
+          16
+        ],
+        "gained": 2,
+        "lost": 0,
+        "delta_pp": 2.083333333333333,
+        "ci95_pp": [
+          0,
+          5.208333333333333
+        ]
+      },
+      "unsupported": {
+        "n": 144,
+        "counts": [
+          22,
+          23
+        ],
+        "gained": 2,
+        "lost": 1,
+        "delta_pp": 0.6944444444444444
+      },
+      "all_wrong": {
+        "n": 240,
+        "counts": [
+          22,
+          23
+        ],
+        "gained": 2,
+        "lost": 1,
+        "delta_pp": 0.4166666666666667
+      },
+      "extra": {
+        "neighbor": {
+          "n": 24,
+          "counts": [
+            7,
+            6
+          ],
+          "gained": 0,
+          "lost": 1,
+          "delta_pp": -4.166666666666666
+        },
+        "unrelated": {
+          "n": 24,
+          "counts": [
+            1,
+            1
+          ],
+          "gained": 0,
+          "lost": 0,
+          "delta_pp": 0
+        }
+      },
+      "matched": [
+        76,
+        79
+      ],
+      "eligible": [
+        75,
+        78
+      ],
+      "wrong_language": 0,
+      "shared_calls": 120,
+      "caps": [
+        0,
+        0
+      ],
+      "blanks": [
+        0,
+        0
+      ]
+    }
+  },
+  "states": [
+    "correct",
+    "wrong",
+    "confirm",
+    "skip"
+  ],
+  "checks": {
+    "incorrect": true,
+    "unsupported": false,
+    "correct": true
+  },
+  "retain": false,
+  "study": "130A",
+  "protocol": [
+    8306760961,
+    8306852686
+  ],
+  "controls": 48,
+  "history": {
+    "raw": {
+      "n": 240,
+      "correct": 68,
+      "incorrect": 0,
+      "unsupported": 28,
+      "groups": {
+        "tw": {
+          "positive": [
+            32,
+            0
+          ],
+          "unsupported": 15,
+          "edits": 258,
+          "units": 1781
+        },
+        "en": {
+          "positive": [
+            36,
+            0
+          ],
+          "unsupported": 13,
+          "edits": 136,
+          "units": 1319
+        },
+        "all": {
+          "positive": [
+            68,
+            0
+          ],
+          "unsupported": 28
+        }
+      }
+    },
+    "typed": {
+      "n": 240,
+      "correct": 86,
+      "incorrect": 0,
+      "unsupported": 27,
+      "groups": {
+        "tw": {
+          "positive": [
+            44,
+            0
+          ],
+          "unsupported": 15
+        },
+        "en": {
+          "positive": [
+            42,
+            0
+          ],
+          "unsupported": 12
+        },
+        "all": {
+          "positive": [
+            86,
+            0
+          ],
+          "unsupported": 27
+        }
+      }
+    }
+  },
+  "speech_control": 8,
+  "same_utterance_text": 182,
+  "changed_generations": 7,
+  "reconfirmed": 211,
+  "same_topic_errors": [
+    14,
+    16
+  ],
+  "elapsed_payload": [
+    227.38,
+    538.61
+  ],
+  "manual_review": {
+    "source": "original question and released card",
+    "support_missing": [
+      14,
+      16
+    ],
+    "unrelated_topic": [
+      8,
+      7
+    ],
+    "only_partial": [
+      0,
+      0
+    ],
+    "unresolved": [
+      0,
+      0
+    ],
+    "unique_releases": 24
+  }
+}

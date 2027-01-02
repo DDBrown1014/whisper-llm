@@ -1,0 +1,724 @@
+{
+  "protocol": 8301071996,
+  "study": "119B",
+  "identity": 159.22,
+  "repeat": 169.3,
+  "same": true,
+  "rows": [
+    {
+      "seed": 119011,
+      "within": {
+        "seed": 119011,
+        "score": 16.150202641240856,
+        "wall": 158.02,
+        "max_delta": 0.0000015497207641601562,
+        "tw": {
+          "clips": 286,
+          "edits": 353,
+          "units": 2221,
+          "lower": 22,
+          "higher": 32,
+          "changed": 54,
+          "abs_delta": 82,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "en": {
+          "clips": 149,
+          "edits": 417,
+          "units": 3090,
+          "lower": 28,
+          "higher": 32,
+          "changed": 60,
+          "abs_delta": 92,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "cv": {
+          "clips": 128,
+          "edits": 238,
+          "units": 1232,
+          "lower": 19,
+          "higher": 19,
+          "changed": 38,
+          "abs_delta": 51,
+          "wrong": 1,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "all": {
+          "clips": 563,
+          "edits": 1008,
+          "units": 6543,
+          "lower": 69,
+          "higher": 83,
+          "changed": 152,
+          "abs_delta": 225,
+          "wrong": 1,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "delta": 0.3148439753231074
+      },
+      "pad": {
+        "seed": 119011,
+        "score": 15.544540547058164,
+        "wall": 171.09,
+        "max_delta": 0.0000015497207641601562,
+        "tw": {
+          "clips": 286,
+          "edits": 336,
+          "units": 2221,
+          "lower": 19,
+          "higher": 17,
+          "changed": 36,
+          "abs_delta": 57,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "en": {
+          "clips": 149,
+          "edits": 407,
+          "units": 3090,
+          "lower": 30,
+          "higher": 25,
+          "changed": 55,
+          "abs_delta": 94,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "cv": {
+          "clips": 128,
+          "edits": 231,
+          "units": 1232,
+          "lower": 10,
+          "higher": 8,
+          "changed": 18,
+          "abs_delta": 28,
+          "wrong": 1,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "all": {
+          "clips": 563,
+          "edits": 974,
+          "units": 6543,
+          "lower": 59,
+          "higher": 50,
+          "changed": 109,
+          "abs_delta": 179,
+          "wrong": 1,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "delta": -0.2908181188595851
+      },
+      "within_full": [
+        377,
+        30,
+        34,
+        112,
+        10
+      ],
+      "pad_full": [
+        375,
+        32,
+        79,
+        70,
+        7
+      ],
+      "within_pad": [
+        375,
+        79,
+        36,
+        65,
+        8
+      ]
+    },
+    {
+      "seed": 119012,
+      "within": {
+        "seed": 119012,
+        "score": 16.02506180993797,
+        "wall": 157.5,
+        "max_delta": 0.0000015497207641601562,
+        "tw": {
+          "clips": 286,
+          "edits": 355,
+          "units": 2221,
+          "lower": 24,
+          "higher": 33,
+          "changed": 57,
+          "abs_delta": 80,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "en": {
+          "clips": 149,
+          "edits": 406,
+          "units": 3090,
+          "lower": 32,
+          "higher": 28,
+          "changed": 60,
+          "abs_delta": 103,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "cv": {
+          "clips": 128,
+          "edits": 234,
+          "units": 1232,
+          "lower": 19,
+          "higher": 18,
+          "changed": 37,
+          "abs_delta": 55,
+          "wrong": 2,
+          "cap": 0,
+          "lid_changed": 1,
+          "cap_changed": 0
+        },
+        "all": {
+          "clips": 563,
+          "edits": 995,
+          "units": 6543,
+          "lower": 75,
+          "higher": 79,
+          "changed": 154,
+          "abs_delta": 238,
+          "wrong": 2,
+          "cap": 0,
+          "lid_changed": 1,
+          "cap_changed": 0
+        },
+        "delta": 0.18970314402022126
+      },
+      "pad": {
+        "seed": 119012,
+        "score": 16.1466003337203,
+        "wall": 171.95,
+        "max_delta": 0.0000015497207641601562,
+        "tw": {
+          "clips": 286,
+          "edits": 346,
+          "units": 2221,
+          "lower": 17,
+          "higher": 20,
+          "changed": 37,
+          "abs_delta": 55,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "en": {
+          "clips": 149,
+          "edits": 426,
+          "units": 3090,
+          "lower": 22,
+          "higher": 23,
+          "changed": 45,
+          "abs_delta": 75,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "cv": {
+          "clips": 128,
+          "edits": 242,
+          "units": 1232,
+          "lower": 10,
+          "higher": 14,
+          "changed": 24,
+          "abs_delta": 35,
+          "wrong": 1,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "all": {
+          "clips": 563,
+          "edits": 1014,
+          "units": 6543,
+          "lower": 49,
+          "higher": 57,
+          "changed": 106,
+          "abs_delta": 165,
+          "wrong": 1,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "delta": 0.3112416678025518
+      },
+      "within_full": [
+        371,
+        44,
+        38,
+        105,
+        5
+      ],
+      "pad_full": [
+        373,
+        42,
+        84,
+        53,
+        11
+      ],
+      "within_pad": [
+        370,
+        87,
+        39,
+        54,
+        13
+      ]
+    },
+    {
+      "seed": 119013,
+      "within": {
+        "seed": 119013,
+        "score": 15.857493718380312,
+        "wall": 158.75,
+        "max_delta": 0.0000015497207641601562,
+        "tw": {
+          "clips": 286,
+          "edits": 349,
+          "units": 2221,
+          "lower": 23,
+          "higher": 28,
+          "changed": 51,
+          "abs_delta": 72,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "en": {
+          "clips": 149,
+          "edits": 407,
+          "units": 3090,
+          "lower": 32,
+          "higher": 27,
+          "changed": 59,
+          "abs_delta": 100,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "cv": {
+          "clips": 128,
+          "edits": 232,
+          "units": 1232,
+          "lower": 20,
+          "higher": 21,
+          "changed": 41,
+          "abs_delta": 53,
+          "wrong": 2,
+          "cap": 0,
+          "lid_changed": 1,
+          "cap_changed": 0
+        },
+        "all": {
+          "clips": 563,
+          "edits": 988,
+          "units": 6543,
+          "lower": 75,
+          "higher": 76,
+          "changed": 151,
+          "abs_delta": 225,
+          "wrong": 2,
+          "cap": 0,
+          "lid_changed": 1,
+          "cap_changed": 0
+        },
+        "delta": 0.022135052462562754
+      },
+      "pad": {
+        "seed": 119013,
+        "score": 15.90522859813157,
+        "wall": 172.81,
+        "max_delta": 0.0000015497207641601562,
+        "tw": {
+          "clips": 286,
+          "edits": 334,
+          "units": 2221,
+          "lower": 21,
+          "higher": 16,
+          "changed": 37,
+          "abs_delta": 55,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "en": {
+          "clips": 149,
+          "edits": 412,
+          "units": 3090,
+          "lower": 25,
+          "higher": 26,
+          "changed": 51,
+          "abs_delta": 99,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "cv": {
+          "clips": 128,
+          "edits": 249,
+          "units": 1232,
+          "lower": 8,
+          "higher": 18,
+          "changed": 26,
+          "abs_delta": 38,
+          "wrong": 1,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "all": {
+          "clips": 563,
+          "edits": 995,
+          "units": 6543,
+          "lower": 54,
+          "higher": 60,
+          "changed": 114,
+          "abs_delta": 192,
+          "wrong": 1,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "delta": 0.06986993221382143
+      },
+      "within_full": [
+        376,
+        36,
+        36,
+        108,
+        7
+      ],
+      "pad_full": [
+        369,
+        43,
+        80,
+        56,
+        15
+      ],
+      "within_pad": [
+        362,
+        87,
+        50,
+        52,
+        12
+      ]
+    },
+    {
+      "seed": 119014,
+      "within": {
+        "seed": 119014,
+        "score": 16.195358746011603,
+        "wall": 159.47,
+        "max_delta": 0.0000015497207641601562,
+        "tw": {
+          "clips": 286,
+          "edits": 355,
+          "units": 2221,
+          "lower": 22,
+          "higher": 36,
+          "changed": 58,
+          "abs_delta": 90,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "en": {
+          "clips": 149,
+          "edits": 412,
+          "units": 3090,
+          "lower": 30,
+          "higher": 25,
+          "changed": 55,
+          "abs_delta": 91,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "cv": {
+          "clips": 128,
+          "edits": 240,
+          "units": 1232,
+          "lower": 15,
+          "higher": 20,
+          "changed": 35,
+          "abs_delta": 43,
+          "wrong": 2,
+          "cap": 0,
+          "lid_changed": 1,
+          "cap_changed": 0
+        },
+        "all": {
+          "clips": 563,
+          "edits": 1007,
+          "units": 6543,
+          "lower": 67,
+          "higher": 81,
+          "changed": 148,
+          "abs_delta": 224,
+          "wrong": 2,
+          "cap": 0,
+          "lid_changed": 1,
+          "cap_changed": 0
+        },
+        "delta": 0.36000008009385454
+      },
+      "pad": {
+        "seed": 119014,
+        "score": 16.013039517513853,
+        "wall": 237.03,
+        "max_delta": 0.0000015497207641601562,
+        "tw": {
+          "clips": 286,
+          "edits": 346,
+          "units": 2221,
+          "lower": 15,
+          "higher": 23,
+          "changed": 38,
+          "abs_delta": 55,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "en": {
+          "clips": 149,
+          "edits": 412,
+          "units": 3090,
+          "lower": 26,
+          "higher": 25,
+          "changed": 51,
+          "abs_delta": 89,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "cv": {
+          "clips": 128,
+          "edits": 241,
+          "units": 1232,
+          "lower": 6,
+          "higher": 12,
+          "changed": 18,
+          "abs_delta": 26,
+          "wrong": 1,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "all": {
+          "clips": 563,
+          "edits": 999,
+          "units": 6543,
+          "lower": 47,
+          "higher": 60,
+          "changed": 107,
+          "abs_delta": 170,
+          "wrong": 1,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "delta": 0.17768085159610436
+      },
+      "within_full": [
+        369,
+        31,
+        46,
+        113,
+        4
+      ],
+      "pad_full": [
+        366,
+        34,
+        90,
+        67,
+        6
+      ],
+      "within_pad": [
+        369,
+        87,
+        46,
+        53,
+        8
+      ]
+    },
+    {
+      "seed": 119015,
+      "within": {
+        "seed": 119015,
+        "score": 16.19993043519794,
+        "wall": 249.64,
+        "max_delta": 0.0000015497207641601562,
+        "tw": {
+          "clips": 286,
+          "edits": 357,
+          "units": 2221,
+          "lower": 20,
+          "higher": 31,
+          "changed": 51,
+          "abs_delta": 72,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "en": {
+          "clips": 149,
+          "edits": 407,
+          "units": 3090,
+          "lower": 32,
+          "higher": 23,
+          "changed": 55,
+          "abs_delta": 86,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "cv": {
+          "clips": 128,
+          "edits": 240,
+          "units": 1232,
+          "lower": 17,
+          "higher": 20,
+          "changed": 37,
+          "abs_delta": 55,
+          "wrong": 2,
+          "cap": 0,
+          "lid_changed": 1,
+          "cap_changed": 0
+        },
+        "all": {
+          "clips": 563,
+          "edits": 1004,
+          "units": 6543,
+          "lower": 69,
+          "higher": 74,
+          "changed": 143,
+          "abs_delta": 213,
+          "wrong": 2,
+          "cap": 0,
+          "lid_changed": 1,
+          "cap_changed": 0
+        },
+        "delta": 0.36457176928018953
+      },
+      "pad": {
+        "seed": 119015,
+        "score": 16.23418369874582,
+        "wall": 286.81,
+        "max_delta": 0.0000015497207641601562,
+        "tw": {
+          "clips": 286,
+          "edits": 356,
+          "units": 2221,
+          "lower": 13,
+          "higher": 25,
+          "changed": 38,
+          "abs_delta": 51,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "en": {
+          "clips": 149,
+          "edits": 409,
+          "units": 3090,
+          "lower": 21,
+          "higher": 20,
+          "changed": 41,
+          "abs_delta": 68,
+          "wrong": 0,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "cv": {
+          "clips": 128,
+          "edits": 242,
+          "units": 1232,
+          "lower": 12,
+          "higher": 16,
+          "changed": 28,
+          "abs_delta": 39,
+          "wrong": 1,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "all": {
+          "clips": 563,
+          "edits": 1007,
+          "units": 6543,
+          "lower": 46,
+          "higher": 61,
+          "changed": 107,
+          "abs_delta": 158,
+          "wrong": 1,
+          "cap": 0,
+          "lid_changed": 0,
+          "cap_changed": 0
+        },
+        "delta": 0.39882503282807136
+      },
+      "within_full": [
+        368,
+        42,
+        52,
+        94,
+        7
+      ],
+      "pad_full": [
+        370,
+        40,
+        86,
+        60,
+        7
+      ],
+      "within_pad": [
+        380,
+        76,
+        40,
+        60,
+        7
+      ]
+    }
+  ],
+  "votes": {
+    "within": 5,
+    "pad": 0
+  },
+  "larger": "within"
+}

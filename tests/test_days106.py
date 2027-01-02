@@ -42,3 +42,7 @@ class DayClusters(unittest.TestCase):
         self.assertGreater(rows["strict"]["edits"]["day_ci"][3][1], 0)
         self.assertLess(rows["strict"]["ce"]["url_ci"][2][1], 0)
         self.assertGreater(rows["strict"]["ce"]["day_ci"][2][1], 0)
+
+    def test_long(self):
+        rows = self.compare("c")
+        self.assertEqual([rows[k]["n"] for k in ("iv", "strict")], [1038, 118])

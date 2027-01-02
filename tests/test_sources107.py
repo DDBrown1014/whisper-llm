@@ -110,3 +110,6 @@ class TrainingSources(unittest.TestCase):
 
     def test_short_transfer(self):
         self.endpoints("b", [101091, 101093])
+
+    def test_long_transfer(self):
+        self.endpoints("c", [106091, 964137])

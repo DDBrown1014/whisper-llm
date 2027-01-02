@@ -83,3 +83,21 @@ class Controls106(unittest.TestCase):
         seeds = [101091, 101093]
         self.codes("b", seeds)
         self.paired("b", seeds, 3072)
+
+
+    def test_long(self):
+        seeds = [106091, 964137]
+        self.codes("c", seeds)
+        self.paired("c", seeds, 12288)
+        d = load("paired", "c")
+        self.assertEqual([row["seed"] for row in d["controls"]], seeds)
+        for record in d["controls"]:
+            self.assertTrue(record["same_first_loss"] and record["same_spoken_schedule"])
+            self.assertEqual(record["spoken_distinct"], 8887)
+            self.assertEqual(record["matched_intervals"], 6)
+            self.assertEqual([arm["arm"] for arm in record["arms"]], ["run", "ref"])
+            for arm in record["arms"]:
+                values = [0] + arm["clipped_cumulative"]
+                self.assertEqual(len(values), 7)
+                self.assertTrue(all(0 <= y - x <= 2048 for x, y in zip(values, values[1:])))
+        self.assertEqual(d["controls"][1]["matched_143_intervals"], 6)

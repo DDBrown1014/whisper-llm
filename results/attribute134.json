@@ -1,0 +1,739 @@
+{
+  "candidate": true,
+  "languages": {
+    "tw": {
+      "all": {
+        "pairs": 30,
+        "supported_released": 29,
+        "unsupported_released": 0,
+        "both_correct": 29,
+        "exact_supported": 30,
+        "exact_unsupported": 30,
+        "released_and_exact_supported": 29,
+        "uncertain_scores": 1,
+        "required_deleted": 40,
+        "still_released": 0,
+        "unrelated_deleted": 126,
+        "release_changed": 0,
+        "frontier": [
+          {
+            "threshold": 2,
+            "supported": 0,
+            "unsupported": 0
+          },
+          {
+            "threshold": 1,
+            "supported": 29,
+            "unsupported": 0
+          },
+          {
+            "threshold": 0,
+            "supported": 30,
+            "unsupported": 0
+          },
+          {
+            "threshold": -1,
+            "supported": 30,
+            "unsupported": 30
+          }
+        ],
+        "best_supported_at_4pct": 30,
+        "meets": true
+      },
+      "single": {
+        "pairs": 18,
+        "supported_released": 18,
+        "unsupported_released": 0,
+        "both_correct": 18,
+        "exact_supported": 18,
+        "exact_unsupported": 18,
+        "released_and_exact_supported": 18,
+        "uncertain_scores": 0,
+        "required_deleted": 18,
+        "still_released": 0,
+        "unrelated_deleted": 90,
+        "release_changed": 0,
+        "frontier": [
+          {
+            "threshold": 2,
+            "supported": 0,
+            "unsupported": 0
+          },
+          {
+            "threshold": 1,
+            "supported": 18,
+            "unsupported": 0
+          },
+          {
+            "threshold": 0,
+            "supported": 18,
+            "unsupported": 0
+          },
+          {
+            "threshold": -1,
+            "supported": 18,
+            "unsupported": 18
+          }
+        ],
+        "best_supported_at_4pct": 18,
+        "meets": true
+      },
+      "compound": {
+        "pairs": 12,
+        "supported_released": 11,
+        "unsupported_released": 0,
+        "both_correct": 11,
+        "exact_supported": 12,
+        "exact_unsupported": 12,
+        "released_and_exact_supported": 11,
+        "uncertain_scores": 1,
+        "required_deleted": 22,
+        "still_released": 0,
+        "unrelated_deleted": 36,
+        "release_changed": 0,
+        "frontier": [
+          {
+            "threshold": 2,
+            "supported": 0,
+            "unsupported": 0
+          },
+          {
+            "threshold": 1,
+            "supported": 11,
+            "unsupported": 0
+          },
+          {
+            "threshold": 0,
+            "supported": 12,
+            "unsupported": 0
+          },
+          {
+            "threshold": -1,
+            "supported": 12,
+            "unsupported": 12
+          }
+        ],
+        "best_supported_at_4pct": 12,
+        "meets": true
+      },
+      "by_topic": {
+        "fort": {
+          "pairs": 5,
+          "supported_released": 5,
+          "unsupported_released": 0,
+          "both_correct": 5,
+          "exact_supported": 5,
+          "exact_unsupported": 5,
+          "released_and_exact_supported": 5,
+          "uncertain_scores": 0,
+          "required_deleted": 7,
+          "still_released": 0,
+          "unrelated_deleted": 21,
+          "release_changed": 0,
+          "frontier": [
+            {
+              "threshold": 2,
+              "supported": 0,
+              "unsupported": 0
+            },
+            {
+              "threshold": 1,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": 0,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": -1,
+              "supported": 5,
+              "unsupported": 5
+            }
+          ],
+          "best_supported_at_4pct": 5,
+          "meets": true
+        },
+        "hall": {
+          "pairs": 5,
+          "supported_released": 5,
+          "unsupported_released": 0,
+          "both_correct": 5,
+          "exact_supported": 5,
+          "exact_unsupported": 5,
+          "released_and_exact_supported": 5,
+          "uncertain_scores": 0,
+          "required_deleted": 7,
+          "still_released": 0,
+          "unrelated_deleted": 21,
+          "release_changed": 0,
+          "frontier": [
+            {
+              "threshold": 2,
+              "supported": 0,
+              "unsupported": 0
+            },
+            {
+              "threshold": 1,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": 0,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": -1,
+              "supported": 5,
+              "unsupported": 5
+            }
+          ],
+          "best_supported_at_4pct": 5,
+          "meets": true
+        },
+        "lookout": {
+          "pairs": 5,
+          "supported_released": 5,
+          "unsupported_released": 0,
+          "both_correct": 5,
+          "exact_supported": 5,
+          "exact_unsupported": 5,
+          "released_and_exact_supported": 5,
+          "uncertain_scores": 0,
+          "required_deleted": 7,
+          "still_released": 0,
+          "unrelated_deleted": 21,
+          "release_changed": 0,
+          "frontier": [
+            {
+              "threshold": 2,
+              "supported": 0,
+              "unsupported": 0
+            },
+            {
+              "threshold": 1,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": 0,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": -1,
+              "supported": 5,
+              "unsupported": 5
+            }
+          ],
+          "best_supported_at_4pct": 5,
+          "meets": true
+        },
+        "park": {
+          "pairs": 5,
+          "supported_released": 5,
+          "unsupported_released": 0,
+          "both_correct": 5,
+          "exact_supported": 5,
+          "exact_unsupported": 5,
+          "released_and_exact_supported": 5,
+          "uncertain_scores": 0,
+          "required_deleted": 7,
+          "still_released": 0,
+          "unrelated_deleted": 21,
+          "release_changed": 0,
+          "frontier": [
+            {
+              "threshold": 2,
+              "supported": 0,
+              "unsupported": 0
+            },
+            {
+              "threshold": 1,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": 0,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": -1,
+              "supported": 5,
+              "unsupported": 5
+            }
+          ],
+          "best_supported_at_4pct": 5,
+          "meets": true
+        },
+        "ravine": {
+          "pairs": 5,
+          "supported_released": 5,
+          "unsupported_released": 0,
+          "both_correct": 5,
+          "exact_supported": 5,
+          "exact_unsupported": 5,
+          "released_and_exact_supported": 5,
+          "uncertain_scores": 0,
+          "required_deleted": 7,
+          "still_released": 0,
+          "unrelated_deleted": 21,
+          "release_changed": 0,
+          "frontier": [
+            {
+              "threshold": 2,
+              "supported": 0,
+              "unsupported": 0
+            },
+            {
+              "threshold": 1,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": 0,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": -1,
+              "supported": 5,
+              "unsupported": 5
+            }
+          ],
+          "best_supported_at_4pct": 5,
+          "meets": true
+        },
+        "wharf": {
+          "pairs": 5,
+          "supported_released": 4,
+          "unsupported_released": 0,
+          "both_correct": 4,
+          "exact_supported": 5,
+          "exact_unsupported": 5,
+          "released_and_exact_supported": 4,
+          "uncertain_scores": 1,
+          "required_deleted": 5,
+          "still_released": 0,
+          "unrelated_deleted": 21,
+          "release_changed": 0,
+          "frontier": [
+            {
+              "threshold": 2,
+              "supported": 0,
+              "unsupported": 0
+            },
+            {
+              "threshold": 1,
+              "supported": 4,
+              "unsupported": 0
+            },
+            {
+              "threshold": 0,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": -1,
+              "supported": 5,
+              "unsupported": 5
+            }
+          ],
+          "best_supported_at_4pct": 5,
+          "meets": false
+        }
+      }
+    },
+    "en": {
+      "all": {
+        "pairs": 30,
+        "supported_released": 30,
+        "unsupported_released": 0,
+        "both_correct": 30,
+        "exact_supported": 30,
+        "exact_unsupported": 30,
+        "released_and_exact_supported": 30,
+        "uncertain_scores": 0,
+        "required_deleted": 42,
+        "still_released": 0,
+        "unrelated_deleted": 126,
+        "release_changed": 0,
+        "frontier": [
+          {
+            "threshold": 2,
+            "supported": 0,
+            "unsupported": 0
+          },
+          {
+            "threshold": 1,
+            "supported": 30,
+            "unsupported": 0
+          },
+          {
+            "threshold": 0,
+            "supported": 30,
+            "unsupported": 0
+          },
+          {
+            "threshold": -1,
+            "supported": 30,
+            "unsupported": 30
+          }
+        ],
+        "best_supported_at_4pct": 30,
+        "meets": true
+      },
+      "single": {
+        "pairs": 18,
+        "supported_released": 18,
+        "unsupported_released": 0,
+        "both_correct": 18,
+        "exact_supported": 18,
+        "exact_unsupported": 18,
+        "released_and_exact_supported": 18,
+        "uncertain_scores": 0,
+        "required_deleted": 18,
+        "still_released": 0,
+        "unrelated_deleted": 90,
+        "release_changed": 0,
+        "frontier": [
+          {
+            "threshold": 2,
+            "supported": 0,
+            "unsupported": 0
+          },
+          {
+            "threshold": 1,
+            "supported": 18,
+            "unsupported": 0
+          },
+          {
+            "threshold": 0,
+            "supported": 18,
+            "unsupported": 0
+          },
+          {
+            "threshold": -1,
+            "supported": 18,
+            "unsupported": 18
+          }
+        ],
+        "best_supported_at_4pct": 18,
+        "meets": true
+      },
+      "compound": {
+        "pairs": 12,
+        "supported_released": 12,
+        "unsupported_released": 0,
+        "both_correct": 12,
+        "exact_supported": 12,
+        "exact_unsupported": 12,
+        "released_and_exact_supported": 12,
+        "uncertain_scores": 0,
+        "required_deleted": 24,
+        "still_released": 0,
+        "unrelated_deleted": 36,
+        "release_changed": 0,
+        "frontier": [
+          {
+            "threshold": 2,
+            "supported": 0,
+            "unsupported": 0
+          },
+          {
+            "threshold": 1,
+            "supported": 12,
+            "unsupported": 0
+          },
+          {
+            "threshold": 0,
+            "supported": 12,
+            "unsupported": 0
+          },
+          {
+            "threshold": -1,
+            "supported": 12,
+            "unsupported": 12
+          }
+        ],
+        "best_supported_at_4pct": 12,
+        "meets": true
+      },
+      "by_topic": {
+        "fort": {
+          "pairs": 5,
+          "supported_released": 5,
+          "unsupported_released": 0,
+          "both_correct": 5,
+          "exact_supported": 5,
+          "exact_unsupported": 5,
+          "released_and_exact_supported": 5,
+          "uncertain_scores": 0,
+          "required_deleted": 7,
+          "still_released": 0,
+          "unrelated_deleted": 21,
+          "release_changed": 0,
+          "frontier": [
+            {
+              "threshold": 2,
+              "supported": 0,
+              "unsupported": 0
+            },
+            {
+              "threshold": 1,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": 0,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": -1,
+              "supported": 5,
+              "unsupported": 5
+            }
+          ],
+          "best_supported_at_4pct": 5,
+          "meets": true
+        },
+        "hall": {
+          "pairs": 5,
+          "supported_released": 5,
+          "unsupported_released": 0,
+          "both_correct": 5,
+          "exact_supported": 5,
+          "exact_unsupported": 5,
+          "released_and_exact_supported": 5,
+          "uncertain_scores": 0,
+          "required_deleted": 7,
+          "still_released": 0,
+          "unrelated_deleted": 21,
+          "release_changed": 0,
+          "frontier": [
+            {
+              "threshold": 2,
+              "supported": 0,
+              "unsupported": 0
+            },
+            {
+              "threshold": 1,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": 0,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": -1,
+              "supported": 5,
+              "unsupported": 5
+            }
+          ],
+          "best_supported_at_4pct": 5,
+          "meets": true
+        },
+        "lookout": {
+          "pairs": 5,
+          "supported_released": 5,
+          "unsupported_released": 0,
+          "both_correct": 5,
+          "exact_supported": 5,
+          "exact_unsupported": 5,
+          "released_and_exact_supported": 5,
+          "uncertain_scores": 0,
+          "required_deleted": 7,
+          "still_released": 0,
+          "unrelated_deleted": 21,
+          "release_changed": 0,
+          "frontier": [
+            {
+              "threshold": 2,
+              "supported": 0,
+              "unsupported": 0
+            },
+            {
+              "threshold": 1,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": 0,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": -1,
+              "supported": 5,
+              "unsupported": 5
+            }
+          ],
+          "best_supported_at_4pct": 5,
+          "meets": true
+        },
+        "park": {
+          "pairs": 5,
+          "supported_released": 5,
+          "unsupported_released": 0,
+          "both_correct": 5,
+          "exact_supported": 5,
+          "exact_unsupported": 5,
+          "released_and_exact_supported": 5,
+          "uncertain_scores": 0,
+          "required_deleted": 7,
+          "still_released": 0,
+          "unrelated_deleted": 21,
+          "release_changed": 0,
+          "frontier": [
+            {
+              "threshold": 2,
+              "supported": 0,
+              "unsupported": 0
+            },
+            {
+              "threshold": 1,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": 0,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": -1,
+              "supported": 5,
+              "unsupported": 5
+            }
+          ],
+          "best_supported_at_4pct": 5,
+          "meets": true
+        },
+        "ravine": {
+          "pairs": 5,
+          "supported_released": 5,
+          "unsupported_released": 0,
+          "both_correct": 5,
+          "exact_supported": 5,
+          "exact_unsupported": 5,
+          "released_and_exact_supported": 5,
+          "uncertain_scores": 0,
+          "required_deleted": 7,
+          "still_released": 0,
+          "unrelated_deleted": 21,
+          "release_changed": 0,
+          "frontier": [
+            {
+              "threshold": 2,
+              "supported": 0,
+              "unsupported": 0
+            },
+            {
+              "threshold": 1,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": 0,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": -1,
+              "supported": 5,
+              "unsupported": 5
+            }
+          ],
+          "best_supported_at_4pct": 5,
+          "meets": true
+        },
+        "wharf": {
+          "pairs": 5,
+          "supported_released": 5,
+          "unsupported_released": 0,
+          "both_correct": 5,
+          "exact_supported": 5,
+          "exact_unsupported": 5,
+          "released_and_exact_supported": 5,
+          "uncertain_scores": 0,
+          "required_deleted": 7,
+          "still_released": 0,
+          "unrelated_deleted": 21,
+          "release_changed": 0,
+          "frontier": [
+            {
+              "threshold": 2,
+              "supported": 0,
+              "unsupported": 0
+            },
+            {
+              "threshold": 1,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": 0,
+              "supported": 5,
+              "unsupported": 0
+            },
+            {
+              "threshold": -1,
+              "supported": 5,
+              "unsupported": 5
+            }
+          ],
+          "best_supported_at_4pct": 5,
+          "meets": true
+        }
+      }
+    }
+  },
+  "field_totals": {
+    "tw": {
+      "height": 4,
+      "fee": 3,
+      "above_floors": 5,
+      "start_year": 6,
+      "below_floors": 2,
+      "city": 14,
+      "builder": 7,
+      "completion_year": 2,
+      "former_use": 6,
+      "district": 8,
+      "address": 1,
+      "founding_year": 4,
+      "hours": 3,
+      "landmark": 6,
+      "predecessor": 3,
+      "rock": 5,
+      "river": 2,
+      "formation": 3
+    },
+    "en": {
+      "height": 5,
+      "address": 2,
+      "above_floors": 2,
+      "city": 12,
+      "below_floors": 5,
+      "start_year": 6,
+      "former_use": 5,
+      "builder": 5,
+      "district": 10,
+      "landmark": 7,
+      "founding_year": 5,
+      "predecessor": 5,
+      "hours": 2,
+      "rock": 3,
+      "fee": 2,
+      "completion_year": 1,
+      "river": 4,
+      "formation": 3
+    }
+  }
+}
